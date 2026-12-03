@@ -118,6 +118,7 @@ watchEffect(() => {
               <button
                 type="button"
                 :data-tanggal="sel.tanggal"
+                :aria-label="`${formatTanggalPanjang(sel.tanggal)}: ${sel.izin && sel.count === 0 ? sel.izin : `${sel.count} realisasi`}`"
                 class="size-4 rounded-[0.175rem] transition-colors hover:ring-1 hover:ring-ring"
                 :class="[BUCKET_CLASS[bucket(sel.count)], sel.izin && sel.count === 0 ? 'bg-amber-400/50 dark:bg-amber-500/40' : '']"
                 @click="emit('select-tanggal', sel.tanggal)"

@@ -92,7 +92,7 @@ const detailRencana = computed(() =>
           </SelectContent>
         </Select>
         <Select v-if="!lihatOrangLain" v-model="projectFilter">
-          <SelectTrigger class="w-full sm:w-56">
+          <SelectTrigger class="w-full sm:w-56" aria-label="Filter project">
             <SelectValue placeholder="Semua project" />
           </SelectTrigger>
           <SelectContent>

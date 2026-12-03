@@ -23,14 +23,18 @@ defineProps<{ projects: Project[] }>();
     <SidebarGroupLabel>Project</SidebarGroupLabel>
     <SidebarGroupContent>
       <SidebarMenu>
-        <Collapsible v-for="project in projects" :key="project.id">
-          <SidebarMenuItem>
+        <SidebarMenuItem v-for="project in projects" :key="project.id">
+          <Collapsible>
             <SidebarMenuButton>
               <FolderKanban />
               <span>{{ project.nama }}</span>
             </SidebarMenuButton>
             <CollapsibleTrigger as-child>
-              <SidebarMenuAction class="left-2 bg-sidebar-accent text-sidebar-accent-foreground data-[state=open]:rotate-90" show-on-hover>
+              <SidebarMenuAction
+                class="left-2 bg-sidebar-accent text-sidebar-accent-foreground data-[state=open]:rotate-90"
+                show-on-hover
+                :aria-label="`Tampilkan anggota ${project.nama}`"
+              >
                 <ChevronRight />
               </SidebarMenuAction>
             </CollapsibleTrigger>
@@ -46,8 +50,8 @@ defineProps<{ projects: Project[] }>();
                 </SidebarMenuSubItem>
               </SidebarMenuSub>
             </CollapsibleContent>
-          </SidebarMenuItem>
-        </Collapsible>
+          </Collapsible>
+        </SidebarMenuItem>
       </SidebarMenu>
     </SidebarGroupContent>
   </SidebarGroup>

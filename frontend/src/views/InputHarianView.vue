@@ -565,7 +565,7 @@ const totalAttachmentAkanHilang = computed(() =>
 
             <div v-if="izinAktif" class="grid gap-2">
               <Select v-model="izinJenis">
-                <SelectTrigger class="w-full">
+                <SelectTrigger class="w-full" aria-label="Jenis izin">
                   <SelectValue placeholder="Jenis" />
                 </SelectTrigger>
                 <SelectContent>
