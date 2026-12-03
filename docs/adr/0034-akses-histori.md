@@ -28,4 +28,4 @@ Keputusan ini mengatur baca. Kebijakan koreksi laporan pribadi setelah keluar pr
 
 ## Keputusan tambahan (2026-12-03): unduh laporan orang lain
 
-Fitur unduh laporan Word milik orang lain **ditunda** (belum dikerjakan). Saat nanti dikerjakan, pemilik memutuskan **admin boleh** melakukannya, tidak dikecualikan seperti di Riwayat dan lampiran. Cakupan dan template yang dipakai (milik bawahan atau pengunduh) belum diputuskan. Aturan Riwayat/lampiran di atas tidak berubah (admin tetap tidak membaca).
+Fitur unduh laporan Word milik orang lain **ditunda** (belum dikerjakan). Saat nanti dikerjakan, pemilik memutuskan **admin boleh** melakukannya, tidak dikecualikan seperti di Riwayat dan lampiran. Atasan dan supervisi juga boleh, dengan cakupan yang sama seperti Riwayat bawahan (tenaga ahli di bawahnya, hanya baca). Template yang dipakai (milik bawahan atau pengunduh) belum diputuskan. Aturan Riwayat/lampiran di atas tidak berubah (admin tetap tidak membaca).
