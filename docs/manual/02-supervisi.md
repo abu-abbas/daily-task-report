@@ -1,0 +1,88 @@
+# Panduan Supervisi
+
+Supervisi mengawasi sekelompok tenaga ahli dan memantau kegiatan mereka lewat **Dashboard tim**.
+
+## Yang Anda dapatkan
+
+| Menu | Fungsi | Panduan |
+| --- | --- | --- |
+| Beranda, Input harian, Riwayat, Laporan | Dipakai seperti tenaga ahli untuk catatan dan laporan Anda sendiri | [Panduan Tenaga Ahli](01-tenaga-ahli.md) |
+| **Dashboard tim** | Memantau kegiatan dan task nyangkut tenaga ahli yang Anda awasi | Di bawah |
+
+Login, tema, kalender, dan tata letak: lihat [README](README.md).
+
+![Menu supervisi dengan Dashboard tim](img/66-supervisi-dashboard.png)
+
+## Dashboard tim
+
+Buka **Dashboard tim** dari sidebar kiri. Menu ini hanya muncul untuk supervisi dan atasan.
+
+![Dashboard tim (supervisi)](img/66-supervisi-dashboard.png)
+
+### Siapa yang Anda lihat
+
+Anda melihat **tenaga ahli yang menjadikan Anda supervisinya**. Pemetaan ini diatur admin di menu **Kelola user** (kolom **Supervisi** pada tiap tenaga ahli). Anda tidak bisa melihat tenaga ahli yang diawasi supervisi lain.
+
+Diri Anda sendiri tidak ikut di dashboard. Catatan sendiri dibaca lewat **Riwayat**.
+
+### Filter
+
+Di bagian atas ada empat filter. Hasil diperbarui otomatis setiap filter berubah.
+
+| Filter | Isi | Bawaan |
+| --- | --- | --- |
+| **Dari** | Tanggal awal rentang | 6 hari sebelum hari ini |
+| **Sampai** | Tanggal akhir rentang | Hari ini |
+| **Orang** | Satu tenaga ahli dalam cakupan Anda, atau **Semua orang** | Semua orang |
+| **Project** | Project yang pernah dicatat tim Anda, atau **Semua project** | Semua project |
+
+Aturan rentang:
+
+- Rentang tanggal paling lama **62 hari**.
+- Kalau **Dari** setelah **Sampai**, muncul pesan merah **Tanggal awal tidak boleh setelah tanggal akhir.** dan data tidak dimuat.
+
+![Rentang tanggal tidak valid](img/64-dashboard-rentang-salah.png)
+
+### Task nyangkut
+
+Kartu **Task nyangkut** menampilkan task yang macet: **task terbuka tanpa realisasi selama 5 hari kerja atau lebih**.
+
+![Task nyangkut](img/62-dashboard-nyangkut.png)
+
+Tiap baris memuat nama task, project, jumlah **hari kerja** tanpa realisasi, dan tanggal **realisasi terakhir**. Cara hitungnya:
+
+- Acuan adalah **realisasi terakhir** pada task itu, dari **siapa pun** (bukan hanya satu orang). Kalau task belum pernah direalisasi, acuannya tanggal task dibuat.
+- Yang dihitung hanya **hari kerja** (Senin sampai Jumat di luar libur).
+- **Rencana baru tidak mereset** hitungan. Hanya realisasi yang mereset.
+- Task yang sudah **ditutup** tidak masuk daftar.
+
+Kalau tidak ada yang macet, kartu menulis **Tidak ada task yang nyangkut.**
+
+### Kegiatan tim
+
+Kartu **Kegiatan tim** memuat rencana dan realisasi pada rentang terpilih, **dikelompokkan per tanggal** (terbaru di atas), lalu per orang. Tiap baris menampilkan lencana **Rencana** atau **Realisasi**, nama task, project, dan catatannya. Catatan checklist tampil sebagai daftar.
+
+![Kegiatan tim difilter per orang](img/63-dashboard-filter-orang.png)
+
+- Kalau rentang tidak punya kegiatan: **Tidak ada kegiatan pada rentang ini.**
+- Dashboard menampilkan paling banyak **500 baris** kegiatan. Persempit rentang atau filter kalau datanya banyak.
+
+### Di ponsel
+
+Filter tersusun ke bawah dan kartu mengikuti lebar layar.
+
+![Dashboard di ponsel](img/65-dashboard-mobile.png)
+
+### Pesan yang mungkin muncul
+
+| Pesan | Artinya |
+| --- | --- |
+| Belum ada tenaga ahli di bawah Anda. | Belum ada tenaga ahli yang dipetakan ke Anda. Minta admin mengatur **Atasan** dan **Supervisi** di Kelola user. |
+| Dashboard hanya untuk atasan atau supervisi. | Akun Anda tidak memegang peran atasan atau supervisi. |
+| Orang itu di luar cakupan tim Anda. | Filter mengarah ke orang yang bukan bawahan Anda. |
+| Rentang tanggal maksimal 62 hari. | Persempit rentang tanggal. |
+
+## Hal lain
+
+- Kalau Anda juga tenaga ahli (peran ganda), isi laporan harian Anda sendiri seperti biasa. Panduan lengkapnya di [Panduan Tenaga Ahli](01-tenaga-ahli.md).
+- Dashboard hanya **melihat**. Untuk mengubah data seseorang, orang itu sendiri yang mengisinya lewat Input Harian.
