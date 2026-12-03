@@ -130,4 +130,3 @@ Arahkan kursor ke baris libur, klik ikon **tempat sampah**, lalu konfirmasi.
 
 - Hapus atau nonaktifkan user.
 - Fitur lupa password mandiri (gunakan reset password lewat Kelola user).
-- Masuk dengan GitLab (tombol sudah ada, belum aktif).

@@ -1,30 +1,27 @@
 # Stage 07 — Ekspor Word menurut tipe programmer
 
 - Status: **Selesai** (final, 2026-09-11) — ekspor jadi Word hasil mail-merge ke template `.docx` yang diupload masing-masing tenaga ahli sendiri, lihat [ADR-0019 bagian "Hapus Jabatan/Kontrak/PPK/Ruang Lingkup/Pendahuluan"](../adr/0019-word-per-tipe.md#hapus-jabatankontrakppkruang-lingkuppendahuluan--dipakai-nyata-ternyata-tidak-terpakai-2026-09-11-hari-yang-sama) untuk versi terbaru. Riwayat revisi hari itu (PDF generik → PDF penuh dengan Cover/BAB I-VI → Word mail-merge → mesin Kontrak/Jabatan/Ruang Lingkup/Pendahuluan dihapus lagi karena ternyata tidak kepakai) ada di ADR-0019, dibiarkan tidak dihapus sebagai jejak. Cakupan akhir: cuma Nama/Timesheet/Tabel Aktifitas/Lampiran (wajib) + Saran & Rekomendasi (opsional) yang di-mail-merge; sisanya statis di file template masing-masing orang. Q-06 soal "template per tipe jabatan" jadi tidak relevan untuk pendekatan ini (template per orang, bukan per jabatan).
-- Prasyarat: Stage 5 untuk data laporan. Urutan kerja normal setelah Stage 6; template tidak menghalangi Stage 1–6.
+- Prasyarat: Stage 5 untuk data laporan.
 - Keputusan: [ADR-0007](../adr/0007-tanggal-realisasi.md), [ADR-0013](../adr/0013-izin-form.md), [ADR-0014](../adr/0014-izin-realisasi.md), [ADR-0016](../adr/0016-attachment.md), [ADR-0019](../adr/0019-word-per-tipe.md), [ADR-0025](../adr/0025-metode-ponytail.md), [ADR-0046](../adr/0046-skema-fisik-laporan-template.md).
 
 ## Cakupan
 
-- Terima dan pelajari contoh nyata (PDF, bukan lagi .docx) untuk setiap tipe programmer yang masuk cakupan.
-- Tetapkan pemetaan tipe programmer ke isi Ruang Lingkup (BAB II) dan jelaskan perubahan skema minimum jika diperlukan (Pendahuluan, Nama Kegiatan, Saran & Rekomendasi sebagai input).
-- Hasilkan satu dokumen PDF per tenaga ahli per bulan: cover, daftar isi, pendahuluan, ruang lingkup, timesheet, narasi realisasi, izin, lampiran, saran & rekomendasi, penutup — sesuai contoh.
-- Gunakan placeholder dari spec hanya bila cocok dengan contoh aktual; jangan membuat editor template generik.
+Model final (Q-06, [ADR-0019](../adr/0019-word-per-tipe.md)): bukan template per tipe programmer, melainkan **template Word milik tiap tenaga ahli**. Tenaga ahli mengunggah `.docx` sendiri; aplikasi mail-merge nama, periode, timesheet, tabel aktivitas, lampiran, dan saran ke dalamnya, lalu mengunduhnya sebagai `laporan-<nama>-<tahun>-<bulan>.docx`. Tidak ada editor template generik dan tidak ada pemetaan tipe.
 
 ## Kriteria selesai dan pemeriksaan
 
-- [ ] Dokumen PDF untuk setiap tipe yang disepakati sesuai layout/isi contoh pengguna.
-- [ ] Data dipilih berdasarkan tanggal pekerjaan pada bulan dan user yang benar.
-- [ ] Izin, hari tanpa laporan, libur, dan attachment mengikuti aturan template; tidak ada penggandaan aktivitas karena join.
-- [ ] Template/tipe yang belum tersedia ditangani dengan pesan jelas, tidak memakai template yang keliru diam-diam.
+- [x] Dokumen Word dihasilkan dari template milik tenaga ahli itu sendiri, dengan penanda `{NAMA_TENAGA_AHLI} {BULAN} {TA} {DATE_END} {%TIMESHEET} {%AKTIVITAS} {%LAMPIRAN_PEKERJAAN} {%SARAN _REKOMENDASI}`.
+- [x] Data dipilih berdasarkan bulan dan user yang benar.
+- [x] Izin dan libur diwarnai di timesheet, hari tanpa realisasi ditandai di pratinjau, lampiran gambar masuk dokumen, tanpa penggandaan aktivitas akibat join.
+- [x] Tanpa template: 409 dengan pesan jelas, tidak memakai template lain diam-diam; template bukan `.docx` atau bukan ZIP valid ditolak.
 
 ## Dependensi terbuka
 
-File template dan seluruh Q-06; hasil ekspor belum dapat dinyatakan final sebelum tersedia. Lihat [daftar keputusan terbuka](../open-decisions.md).
+Tidak ada. Q-06 selesai (2026-09-11); template milik tiap tenaga ahli sendiri.
 
 ## Bukti pelaksanaan
 
-Kriteria selesai di atas mengukur deliverable Word per tipe programmer (inti stage ini) — belum terpenuhi, masih menunggu template asli dan Q-06. Sebagai cicilan awal, dibangun ekspor **PDF generik satu layout** (bukan per tipe) buat validasi data laporan lebih dulu — lihat detail keputusan di [ADR-0019 bagian "Implementasi awal"](../adr/0019-word-per-tipe.md#implementasi-awal-pdf-generik).
+(Bagian di bawah adalah riwayat pengerjaan; sebagian berasal dari rancangan PDF/per-tipe yang kemudian diganti model template per tenaga ahli.) Sebagai cicilan awal, dibangun ekspor **PDF generik satu layout** (bukan per tipe) buat validasi data laporan lebih dulu — lihat detail keputusan di [ADR-0019 bagian "Implementasi awal"](../adr/0019-word-per-tipe.md#implementasi-awal-pdf-generik).
 
 **PDF generik** — selesai 2026-09-08:
 
@@ -50,3 +47,9 @@ Kriteria selesai di atas mengukur deliverable Word per tipe programmer (inti sta
 - **Test otomatis**: 220 test lolos lintas backend (55 baru/disesuaikan) — file baru per entitas plus penyesuaian `reports.test.ts` untuk gate kontrak/saran (kontrak dibuat berjangka luas Jan-Des supaya bulan-bulan lain di rentang yang sama tetap bisa diuji "tanpa aktivitas tapi tidak error", terpisah dari test 409 kontrak-tidak-ada dan 409 saran-belum-diisi).
 - **Diverifikasi manual**: PDF sampel (data mencakup semua BAB baru) dirender ke gambar per halaman lewat `pdftoppm` (poppler) dan diperiksa satu-satu — bukan cuma mengandalkan page count/signature `%PDF-`.
 - **Belum dikerjakan**: UI frontend (form admin kelola jabatan/kontrak/ppk/ruang lingkup default; form tenaga ahli untuk kontrak self-fill, override ruang lingkup, pendahuluan, saran; alur di halaman Laporan saat kontrak/saran belum ada), akses admin/atasan generate laporan orang lain, tampilan kendala di laporan, bold/italic di teks catatan PDF, contoh Ruang Lingkup untuk jabatan selain Programmer (Q-06 masih terbuka).
+
+**Verifikasi ulang 2026-12-03**
+
+- `server/tests/reports.test.ts` dan `laporan-template.test.ts`: 401 tanpa login, 400 format bulan salah, 409 tanpa template, 200 dengan `Content-Type` docx, hasil merge memuat nama, kegiatan, dan gambar lampiran; upload template dengan validasi `.docx`/ZIP, timpa, dan hapus.
+- Uji nyata di aplikasi (data contoh): tanpa template 409 "Anda belum mengunggah template Word…"; setelah unggah, unduhan `laporan-tono-tenaga-2026-11.docx` berisi data Tono saja (tidak ada data user lain), timesheet 30 hari, dan 4 kegiatan.
+- Keterbatasan: hasil diperiksa lewat isi XML dan test, belum dibuka di Microsoft Word/LibreOffice untuk menilai tampilan; template asli pengguna (privat) belum dicoba; kendala belum tampil di laporan; admin/atasan belum bisa mengunduh laporan orang lain.

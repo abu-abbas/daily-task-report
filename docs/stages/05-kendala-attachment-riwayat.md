@@ -1,6 +1,6 @@
 # Stage 05 — Kendala, attachment, dan riwayat
 
-- Status: Sedang dikerjakan — kendala, attachment, riwayat (baca-sendiri), dan impor commit GitLab (versi PAT personal, ADR-0047) selesai (2026-09-19); tautan commit lewat SSO (ADR-0039) masih menunggu ADR-0038.
+- Status: Selesai (2026-12-03) — kendala, attachment, riwayat (sendiri dan bawahan, ADR-0034), dan impor commit GitLab (token personal, ADR-0047). Tautan commit lewat SSO (ADR-0039) dibatalkan bersama SSO (ADR-0038), digantikan ADR-0047.
 - Prasyarat: Stage 4.
 - Keputusan: [ADR-0004](../adr/0004-hak-akses.md), [ADR-0009](../adr/0009-edit-submit.md), [ADR-0015](../adr/0015-kendala.md), [ADR-0016](../adr/0016-attachment.md), [ADR-0023](../adr/0023-mobile-first.md), [ADR-0024](../adr/0024-tema.md), [ADR-0025](../adr/0025-metode-ponytail.md), [ADR-0039](../adr/0039-integrasi-commit-gitlab.md), [ADR-0047](../adr/0047-realisasi-dari-commit-gitlab.md).
 
@@ -69,4 +69,4 @@ Aturan resolve lintas bulan pada Q-04 **selesai** (lihat [ADR-0015](../adr/0015-
 
 **Akses hierarki (2026-12-03)**: supervisi/atasan membaca riwayat dan lampiran bawahan, hanya baca ([ADR-0034](../adr/0034-akses-histori.md)); bukti: `server/tests/riwayat-hierarki.test.ts` dan [uji-riwayat-bawahan](../bukti/uji-riwayat-bawahan.json) 19/19.
 
-**Cakupan yang belum dikerjakan**: tautan commit lewat token SSO ([ADR-0039](../adr/0039-integrasi-commit-gitlab.md), beda dari versi PAT personal di atas) juga belum dikerjakan — menunggu SSO GitLab ([ADR-0038](../adr/0038-sso-gitlab.md)).
+**Dibatalkan**: tautan commit lewat token SSO ([ADR-0039](../adr/0039-integrasi-commit-gitlab.md)) tidak dikerjakan karena SSO ([ADR-0038](../adr/0038-sso-gitlab.md)) dibatalkan; versi token personal ([ADR-0047](../adr/0047-realisasi-dari-commit-gitlab.md)) sudah memenuhi kebutuhannya.

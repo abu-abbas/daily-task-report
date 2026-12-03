@@ -24,8 +24,6 @@ Kalau email atau password salah, muncul pesan kesalahan dan Anda tetap di halama
 
 ![Login gagal](img/02-login-salah.png)
 
-> Tombol **Masuk dengan GitLab** belum aktif. Kalau diklik, hanya muncul pemberitahuan bahwa fitur itu menyusul.
-
 Lupa password? Minta admin mengatur ulang lewat menu **Kelola user**. Belum ada fitur lupa password mandiri.
 
 ## Mengenal tata letak
