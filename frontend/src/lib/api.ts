@@ -494,3 +494,51 @@ export const saveGitlabToken = (token: string) =>
     method: "PUT",
     body: JSON.stringify({ token }),
   });
+
+// Dashboard atasan/supervisi (ADR-0017): kegiatan tim + task nyangkut. Cakupan dibatasi server.
+export interface DashboardKegiatan {
+  taskLogId: number;
+  userId: number;
+  userNama: string;
+  tanggal: string;
+  jenis: "rencana" | "realisasi";
+  isExtra: number;
+  catatan: string | null;
+  taskId: number;
+  deskripsi: string;
+  taskStatus: "open" | "closed";
+  projectId: number;
+  projectNama: string;
+}
+
+export interface DashboardNyangkut {
+  taskId: number;
+  deskripsi: string;
+  projectId: number;
+  projectNama: string;
+  acuanTanggal: string;
+  pernahRealisasi: boolean;
+  hariKerjaTanpaRealisasi: number;
+}
+
+export interface DashboardData {
+  orang: { id: number; nama: string }[];
+  projects: { id: number; nama: string }[];
+  kegiatan: DashboardKegiatan[];
+  nyangkut: DashboardNyangkut[];
+  batasAmbang: number;
+}
+
+export interface DashboardFilter {
+  dari: string;
+  sampai: string;
+  projectId?: number;
+  userId?: number;
+}
+
+export const fetchDashboard = (filter: DashboardFilter) => {
+  const params = new URLSearchParams({ dari: filter.dari, sampai: filter.sampai });
+  if (filter.projectId) params.set("projectId", String(filter.projectId));
+  if (filter.userId) params.set("userId", String(filter.userId));
+  return api<DashboardData>(`/dashboard?${params}`);
+};

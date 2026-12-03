@@ -7,13 +7,18 @@ import { holidays } from "./schema";
 // tanpa TZ diset.
 const BUSINESS_TIMEZONE = process.env.TZ ?? "Asia/Jakarta";
 
-export function todayJakarta(): string {
+// Tanggal kalender (YYYY-MM-DD) dari sebuah instan waktu, dibaca di timezone bisnis (ADR-0032).
+export function tanggalJakarta(waktu: Date): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: BUSINESS_TIMEZONE,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(new Date());
+  }).format(waktu);
+}
+
+export function todayJakarta(): string {
+  return tanggalJakarta(new Date());
 }
 
 // Parsing manual "YYYY-MM-DD" lewat Date.UTC + getUTCDay supaya perhitungan hari-dalam-minggu
@@ -80,4 +85,31 @@ export async function realisasiTanggalDiizinkan(tanggalLaporan: string, hariIni:
   const hariKerjaSebelumnya = await previousWorkday(tanggalLaporan);
   if (hariKerjaSebelumnya >= firstOfMonth(hariIni)) return true;
   return tanggalLaporan === hariIni;
+}
+
+// Hitung hari kerja pada rentang (dari, sampai] — hari "dari" tidak dihitung, hari "sampai"
+// dihitung (ADR-0017: indikator nyangkut). Libur dimuat sekali lewat muatLibur supaya
+// menghitung banyak task tidak melakukan satu query per hari.
+export interface RentangLibur {
+  mulai: string;
+  akhir: string;
+}
+
+export async function muatLibur(dari: string, sampai: string): Promise<RentangLibur[]> {
+  return db
+    .select({ mulai: holidays.tanggal_mulai, akhir: holidays.tanggal_akhir })
+    .from(holidays)
+    .where(and(lte(holidays.tanggal_mulai, sampai), gte(holidays.tanggal_akhir, dari)));
+}
+
+export function hitungHariKerja(dari: string, sampai: string, libur: RentangLibur[]): number {
+  let total = 0;
+  let cursor = addDays(dari, 1);
+  while (cursor <= sampai) {
+    const day = dayOfWeek(cursor);
+    const akhirPekan = day === 0 || day === 6;
+    if (!akhirPekan && !libur.some((l) => l.mulai <= cursor && cursor <= l.akhir)) total++;
+    cursor = addDays(cursor, 1);
+  }
+  return total;
 }

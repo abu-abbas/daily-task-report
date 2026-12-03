@@ -30,6 +30,7 @@ import {
   handleUploadLaporanTemplate,
 } from "./routes/laporan-template";
 import { handleGetSaran, handleSaveSaran } from "./routes/saran";
+import { handleGetDashboard } from "./routes/dashboard";
 import { handleListGitlabCommits, handleListGitlabProjects, handleSaveGitlabToken } from "./routes/gitlab";
 
 // Routing HTTP via Hono (ADR-0049 tahap 1). Handler tetap fungsi Request → Response yang sama
@@ -143,6 +144,7 @@ app.get("/api/attachments/:id/file", loginRequired, (c) =>
 app.get("/api/activity-heatmap", loginRequired, (c) => handleGetActivityHeatmap(c.req.raw));
 app.get("/api/activity-log", loginRequired, (c) => handleListActivityLog(c.req.raw));
 app.get("/api/history/:tanggal", loginRequired, (c) => handleGetRiwayatDetail(c.req.raw, c.req.param("tanggal")));
+app.get("/api/dashboard", loginRequired, (c) => handleGetDashboard(c.req.raw));
 app.get("/api/reports/monthly", loginRequired, (c) => handleMonthlyReportPdf(c.req.raw));
 app.get("/api/reports/monthly-word", loginRequired, (c) => handleMonthlyReportWord(c.req.raw));
 app.get("/api/reports/monthly-preview", loginRequired, (c) => handleMonthlyReportPreview(c.req.raw));
