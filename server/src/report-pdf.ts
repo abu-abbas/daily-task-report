@@ -67,6 +67,8 @@ export interface ReportAktivitasRow {
   projectNama: string;
   kegiatan: string;
   catatanLines: string[];
+  // Kendala pada realisasi ini; dipakai laporan Word (kolom Kegiatan/Masalah), PDF generik mengabaikannya.
+  kendalaLines?: string[];
   status: string;
   lampiranNumbers: number[];
 }

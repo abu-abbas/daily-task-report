@@ -137,6 +137,8 @@ beforeAll(async () => {
     "INSERT INTO attachments (attachable_type, attachable_id, file_path, file_type, nama_asli, ukuran_bytes, uploaded_by) VALUES ('task_log', ?, 'attachments/tidak-ada.jpg', 'image/jpeg', 'bukti.jpg', 100, ?)",
   ).run(logId.id, tenagaId);
   await db.query("INSERT INTO leaves (user_id, tanggal, jenis) VALUES (?, ?, 'sakit')").run(tenagaId, `${BULAN}-10`);
+  await db.query("INSERT INTO kendala (task_log_id, deskripsi, status) VALUES (?, 'Server staging mati', 'open')").run(logId.id);
+  await db.query("INSERT INTO kendala (task_log_id, deskripsi, status) VALUES (?, 'Akses repo ditolak', 'resolved')").run(logId.id);
 });
 
 describe("GET /api/reports/monthly", () => {
@@ -217,6 +219,8 @@ describe("GET /api/reports/monthly-word", () => {
     expect(documentXml).toContain("2026");
     expect(documentXml).toContain("Tenaga Reports");
     expect(documentXml).toContain("feat(reports): Task Reports");
+    expect(documentXml).toContain("Kendala: Server staging mati");
+    expect(documentXml).toContain("Kendala: Akses repo ditolak (sudah selesai)");
     expect(zip.file(/word\/media\/image\d+\./)!.length).toBeGreaterThan(0);
   });
 

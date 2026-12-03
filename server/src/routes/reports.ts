@@ -8,6 +8,7 @@ import { absoluteAttachmentPath } from "../storage";
 import { buildMonthlyReportPdf, catatanToLines, type ReportAktivitasRow, type ReportHari, type ReportLampiran, type ReportTask } from "../report-pdf";
 import { buildMonthlyReportDocx } from "../report-docx";
 import { getSaranLines } from "./saran";
+import { kendalaByTaskLogId } from "./task-logs";
 import { getLaporanTemplatePath } from "./laporan-template";
 
 const BULAN_RE = /^\d{4}-\d{2}$/;
@@ -156,6 +157,7 @@ async function buildLampiranDanAktivitas(
 ): Promise<{ lampiran: ReportLampiran[]; aktivitas: ReportAktivitasRow[] }> {
   const lampiran: ReportLampiran[] = [];
   const aktivitas: ReportAktivitasRow[] = [];
+  const kendalaMap = await kendalaByTaskLogId(agg.rows.map((r) => r.taskLogId));
   for (const [index, r] of agg.rows.entries()) {
     const lampiranNumbers: number[] = [];
     for (const a of agg.attachmentsByLog.get(r.taskLogId) ?? []) {
@@ -182,6 +184,9 @@ async function buildLampiranDanAktivitas(
       projectNama: r.projectNama,
       kegiatan: taskLabel(r.deskripsi, r.tag),
       catatanLines: catatanToLines(r.catatan),
+      kendalaLines: (kendalaMap.get(r.taskLogId) ?? []).map(
+        (k) => `Kendala: ${k.deskripsi}${k.status === "resolved" ? " (sudah selesai)" : ""}`,
+      ),
       status: r.taskStatus === "closed" ? "Selesai" : "Proses",
       lampiranNumbers,
     });
