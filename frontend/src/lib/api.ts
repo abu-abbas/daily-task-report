@@ -332,9 +332,18 @@ export interface ActivityHeatmapHari {
   realisasiCount: number;
 }
 
-export const fetchActivityHeatmap = (projectId?: number) => {
-  const query = projectId ? `?projectId=${projectId}` : "";
-  return api<{ dari: string; sampai: string; hari: ActivityHeatmapHari[] }>(`/activity-heatmap${query}`);
+export interface ActivityHeatmapIzin {
+  tanggal: string;
+  jenis: "cuti" | "sakit" | "izin";
+}
+
+// userId (opsional): baca riwayat bawahan (supervisi/atasan, ADR-0034); kosong = milik sendiri.
+export const fetchActivityHeatmap = (projectId?: number, userId?: number) => {
+  const q = new URLSearchParams();
+  if (projectId) q.set("projectId", String(projectId));
+  if (userId) q.set("userId", String(userId));
+  const query = q.size ? `?${q}` : "";
+  return api<{ dari: string; sampai: string; hari: ActivityHeatmapHari[]; izin: ActivityHeatmapIzin[] }>(`/activity-heatmap${query}`);
 };
 
 // Daftar realisasi lintas waktu (tidak dibatasi rentang heatmap), terbaru dulu, dipaginasi lazy
@@ -349,8 +358,9 @@ export interface ActivityLogItem {
 
 // `tanggal` (dari klik heatmap) memfilter feed ke satu tanggal itu saja, tidak dipaginasi —
 // `cursor` diabaikan server kalau `tanggal` dikirim.
-export const fetchActivityLog = (params: { projectId?: number; cursor?: string | null; tanggal?: string | null }) => {
+export const fetchActivityLog = (params: { projectId?: number; userId?: number; cursor?: string | null; tanggal?: string | null }) => {
   const query = new URLSearchParams();
+  if (params.userId) query.set("userId", String(params.userId));
   if (params.projectId) query.set("projectId", String(params.projectId));
   if (params.tanggal) query.set("tanggal", params.tanggal);
   else if (params.cursor) query.set("cursor", params.cursor);
@@ -384,7 +394,11 @@ export interface RiwayatDetail {
   items: RiwayatLogItem[];
 }
 
-export const fetchRiwayatDetail = (tanggal: string) => api<RiwayatDetail>(`/history/${tanggal}`);
+export const fetchRiwayatDetail = (tanggal: string, userId?: number) =>
+  api<RiwayatDetail>(`/history/${tanggal}${userId ? `?userId=${userId}` : ""}`);
+
+// Orang yang riwayatnya boleh dibaca selain diri sendiri (supervisi/atasan).
+export const fetchRiwayatOrang = () => api<{ orang: { id: number; nama: string }[] }>("/riwayat-orang");
 
 // Cicilan awal Stage 7 (ADR-0019) — laporan PDF generik per bulan, dipakai langsung sebagai
 // href (bukan fetch+blob) — cookie sesi ikut otomatis, sama pola attachmentFileUrl.
@@ -494,3 +508,51 @@ export const saveGitlabToken = (token: string) =>
     method: "PUT",
     body: JSON.stringify({ token }),
   });
+
+// Dashboard atasan/supervisi (ADR-0017): kegiatan tim + task nyangkut. Cakupan dibatasi server.
+export interface DashboardKegiatan {
+  taskLogId: number;
+  userId: number;
+  userNama: string;
+  tanggal: string;
+  jenis: "rencana" | "realisasi";
+  isExtra: number;
+  catatan: string | null;
+  taskId: number;
+  deskripsi: string;
+  taskStatus: "open" | "closed";
+  projectId: number;
+  projectNama: string;
+}
+
+export interface DashboardNyangkut {
+  taskId: number;
+  deskripsi: string;
+  projectId: number;
+  projectNama: string;
+  acuanTanggal: string;
+  pernahRealisasi: boolean;
+  hariKerjaTanpaRealisasi: number;
+}
+
+export interface DashboardData {
+  orang: { id: number; nama: string }[];
+  projects: { id: number; nama: string }[];
+  kegiatan: DashboardKegiatan[];
+  nyangkut: DashboardNyangkut[];
+  batasAmbang: number;
+}
+
+export interface DashboardFilter {
+  dari: string;
+  sampai: string;
+  projectId?: number;
+  userId?: number;
+}
+
+export const fetchDashboard = (filter: DashboardFilter) => {
+  const params = new URLSearchParams({ dari: filter.dari, sampai: filter.sampai });
+  if (filter.projectId) params.set("projectId", String(filter.projectId));
+  if (filter.userId) params.set("userId", String(filter.userId));
+  return api<DashboardData>(`/dashboard?${params}`);
+};

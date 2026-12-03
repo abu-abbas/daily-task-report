@@ -7,14 +7,15 @@ import { formatTanggalPanjang, LOCALE } from "@/lib/locale";
 import { useActivityLogByTanggalQuery, useActivityLogQuery } from "@/composables/useRiwayat";
 import type { ActivityLogItem } from "@/lib/api";
 
-const props = defineProps<{ projectId: number | undefined; tanggalFilter: string | null }>();
+const props = defineProps<{ projectId: number | undefined; userId?: number; tanggalFilter: string | null }>();
 const emit = defineEmits<{ "select-tanggal": [tanggal: string]; "clear-filter": [] }>();
 
 const projectIdRef = computed(() => props.projectId);
-const query = useActivityLogQuery(projectIdRef);
+const userIdRef = computed(() => props.userId);
+const query = useActivityLogQuery(projectIdRef, userIdRef);
 
 const tanggalFilterRef = computed(() => props.tanggalFilter);
-const filterQuery = useActivityLogByTanggalQuery(tanggalFilterRef, projectIdRef);
+const filterQuery = useActivityLogByTanggalQuery(tanggalFilterRef, projectIdRef, userIdRef);
 
 const bulanFormatter = new Intl.DateTimeFormat(LOCALE, { month: "long", year: "numeric", timeZone: "UTC" });
 const tanggalRingkas = new Intl.DateTimeFormat(LOCALE, { weekday: "short", day: "numeric", timeZone: "UTC" });

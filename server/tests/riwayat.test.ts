@@ -137,6 +137,15 @@ describe("GET /api/activity-heatmap", () => {
     expect(body.hari.some((h) => h.tanggal === `${BULAN}-06`)).toBe(false);
   });
 
+  test("hari izin ikut dikirim sebagai penanda terpisah dari hitungan realisasi", async () => {
+    await db.query("INSERT INTO leaves (user_id, tanggal, jenis) VALUES (?, ?, 'sakit')").run(tenagaId, `${BULAN}-10`);
+    const res = await handleGetActivityHeatmap(req("GET", "/api/activity-heatmap", tenagaToken), HARI_INI_HEATMAP);
+    const body = (await res.json()) as { hari: { tanggal: string }[]; izin: { tanggal: string; jenis: string }[] };
+    expect(body.izin.some((i) => i.tanggal === `${BULAN}-10` && i.jenis === "sakit")).toBe(true);
+    expect(body.hari.some((h) => h.tanggal === `${BULAN}-10`)).toBe(false);
+    await db.query("DELETE FROM leaves WHERE user_id = ? AND tanggal = ?").run(tenagaId, `${BULAN}-10`);
+  });
+
   test("filter projectId cuma hitung realisasi task project itu", async () => {
     await db.query(
       "INSERT INTO task_logs (task_id, user_id, tanggal, jenis, catatan) VALUES (?, ?, ?, 'realisasi', 'Punya project B')",

@@ -3,10 +3,11 @@ import { computed, nextTick, ref, watchEffect } from "vue";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { formatTanggalPanjang, LOCALE } from "@/lib/locale";
-import type { ActivityHeatmapHari } from "@/lib/api";
+import type { ActivityHeatmapHari, ActivityHeatmapIzin } from "@/lib/api";
 
 const props = defineProps<{
   hari: ActivityHeatmapHari[];
+  izin?: ActivityHeatmapIzin[];
   dari: string;
   sampai: string;
 }>();
@@ -35,10 +36,13 @@ interface Sel {
   tanggal: string;
   inRange: boolean;
   count: number;
+  izin: string | null;
   isAwalBulan: boolean;
 }
 
 const countMap = computed(() => new Map(props.hari.map((h) => [h.tanggal, h.realisasiCount])));
+const IZIN_LABEL: Record<string, string> = { cuti: "Cuti", sakit: "Sakit", izin: "Izin" };
+const izinMap = computed(() => new Map((props.izin ?? []).map((i) => [i.tanggal, IZIN_LABEL[i.jenis] ?? i.jenis])));
 const maxCount = computed(() => props.hari.reduce((max, h) => Math.max(max, h.realisasiCount), 0));
 
 // Grid selalu kelipatan 7 hari persis (gridStart = Senin pertama <= dari, gridEnd = Minggu
@@ -55,6 +59,7 @@ const weeks = computed<Sel[][]>(() => {
       tanggal: cursor,
       inRange: cursor >= props.dari && cursor <= props.sampai,
       count: countMap.value.get(cursor) ?? 0,
+      izin: izinMap.value.get(cursor) ?? null,
       isAwalBulan: cursor.endsWith("-01"),
     });
     if (minggu.length === 7) {
@@ -114,13 +119,13 @@ watchEffect(() => {
                 type="button"
                 :data-tanggal="sel.tanggal"
                 class="size-4 rounded-[0.175rem] transition-colors hover:ring-1 hover:ring-ring"
-                :class="BUCKET_CLASS[bucket(sel.count)]"
+                :class="[BUCKET_CLASS[bucket(sel.count)], sel.izin && sel.count === 0 ? 'bg-amber-400/50 dark:bg-amber-500/40' : '']"
                 @click="emit('select-tanggal', sel.tanggal)"
               />
             </TooltipTrigger>
             <TooltipContent>
               <div class="flex flex-col items-center">
-                <span class="text-2sm font-semibold">{{ sel.count }} realisasi</span>
+                <span class="text-2sm font-semibold">{{ sel.izin && sel.count === 0 ? sel.izin : `${sel.count} realisasi` }}</span>
                 <span class="text-xs">{{ formatTanggalPanjang(sel.tanggal) }}</span>
               </div>
             </TooltipContent>

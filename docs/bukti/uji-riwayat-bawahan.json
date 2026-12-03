@@ -1,0 +1,97 @@
+[
+  {
+    "n": "supervisi: pemilih riwayat tampil",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "supervisi: keterangan hanya baca",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "supervisi: filter project disembunyikan",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "supervisi: heatmap berisi aktivitas Tono",
+    "v": true,
+    "d": "18"
+  },
+  {
+    "n": "supervisi: ada tanggal berkendala untuk diperiksa",
+    "v": true,
+    "d": "2026-11-24"
+  },
+  {
+    "n": "supervisi: detail terbuka dan menampilkan kendala",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "supervisi: tanpa tombol Edit laporan",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "supervisi: tanpa tombol tambah/hapus kendala & lampiran",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "atasan: pemilih riwayat tampil",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "atasan: keterangan hanya baca",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "atasan: filter project disembunyikan",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "atasan: heatmap berisi aktivitas Tono",
+    "v": true,
+    "d": "18"
+  },
+  {
+    "n": "atasan: ada tanggal berkendala untuk diperiksa",
+    "v": true,
+    "d": "2026-11-24"
+  },
+  {
+    "n": "atasan: detail terbuka dan menampilkan kendala",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "atasan: tanpa tombol Edit laporan",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "atasan: tanpa tombol tambah/hapus kendala & lampiran",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "tenaga ahli: tanpa pemilih riwayat",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "tenaga ahli: userId orang lain = 403",
+    "v": true,
+    "d": "403"
+  },
+  {
+    "n": "admin: userId bawahan = 403",
+    "v": true,
+    "d": "403"
+  }
+]

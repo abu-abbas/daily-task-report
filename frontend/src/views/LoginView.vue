@@ -4,18 +4,12 @@ import { toTypedSchema } from "@vee-validate/zod";
 // @vee-validate/zod masih pin peer zod ^3, jadi pakai API zod v3 (bukan "zod/v4" seperti di backend).
 import { z } from "zod";
 import { useRouter, useRoute } from "vue-router";
-import { toast } from "vue-sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLogin } from "@/composables/useAuth";
 import { ApiError } from "@/lib/api";
-
-// Tombol SSO ini tempat integrasi ADR-0038; belum ada endpoint OAuth GitLab-nya.
-function loginDenganGitlab() {
-  toast.info("Masuk dengan GitLab belum tersedia — menyusul ADR-0038.");
-}
 
 const router = useRouter();
 const route = useRoute();
@@ -76,9 +70,6 @@ const onSubmit = form.handleSubmit(async (values) => {
           <div class="grid gap-2">
             <Button type="submit" class="w-full" :disabled="login.isPending.value">
               {{ login.isPending.value ? "Memeriksa..." : "Masuk" }}
-            </Button>
-            <Button type="button" variant="outline" class="w-full" @click="loginDenganGitlab">
-              Masuk dengan GitLab
             </Button>
           </div>
         </form>

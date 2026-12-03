@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
+import { useEventListener } from "@vueuse/core";
 import { toast } from "vue-sonner";
 import { parseDate } from "@internationalized/date";
 import { CalendarIcon, CircleCheck, Clock, GitBranch, Plus, Send } from "@lucide/vue";
@@ -250,11 +251,40 @@ const itemsToSave = computed<SaveTaskLogItem[]>(() => {
 });
 
 const izinSebelumnya = computed(() => data.value?.izin != null);
+// Membatalkan satu-satunya realisasi (uncheck) menghasilkan items kosong — tetap boleh disimpan.
+const adaRealisasiDiuncheck = computed(() =>
+  (data.value?.checklist ?? []).some(
+    (item) => item.realisasiCatatan !== null && !checklistDrafts.value[item.taskId]?.checked,
+  ),
+);
 const canSave = computed(
-  () => (itemsToSave.value.length > 0 || izinAktif.value || izinSebelumnya.value) && !checklistInvalid.value,
+  () =>
+    (itemsToSave.value.length > 0 || izinAktif.value || izinSebelumnya.value || adaRealisasiDiuncheck.value) &&
+    !checklistInvalid.value,
 );
 
 const confirmOpen = ref(false);
+
+// Ada perubahan yang belum tersimpan: draft baru, checklist yang beda dari data tersimpan, atau izin berubah.
+const hasUnsavedChanges = computed(() => {
+  if (tambahanDrafts.value.length > 0 || rencanaDrafts.value.length > 0) return true;
+  if (izinAktif.value !== izinSebelumnya.value) return true;
+  return (data.value?.checklist ?? []).some((item) => {
+    const draft = checklistDrafts.value[item.taskId];
+    if (!draft) return false;
+    return draft.checked !== (item.realisasiCatatan !== null) || (draft.checked && draft.catatan !== (item.realisasiCatatan ?? ""));
+  });
+});
+
+useEventListener(window, "beforeunload", (e) => {
+  if (hasUnsavedChanges.value) e.preventDefault();
+});
+onBeforeRouteLeave((to) => {
+  // Ganti ?tanggal= di halaman yang sama sudah membuang draft secara sadar; yang dijaga di sini navigasi ke halaman lain.
+  if (to.path === route.path) return true;
+  if (!hasUnsavedChanges.value) return true;
+  return window.confirm("Ada perubahan yang belum disimpan. Tinggalkan halaman ini?");
+});
 
 async function confirmSave() {
   const tanggal = data.value!.tanggal;
@@ -264,14 +294,13 @@ async function confirmSave() {
     } else if (izinSebelumnya.value) {
       await cancelLeaveMutation.mutateAsync(tanggal);
     }
-    if (itemsToSave.value.length > 0) {
+    if (itemsToSave.value.length > 0 || adaRealisasiDiuncheck.value) {
       await saveMutation.mutateAsync({ tanggal, items: itemsToSave.value });
     }
-    toast.success("Input harian tersimpan.");
+    toast.success("Input harian tersimpan. Kendala dan lampiran kini bisa ditambahkan di bawah.");
     tambahanDrafts.value = [];
     rencanaDrafts.value = [];
     confirmOpen.value = false;
-    router.push("/");
   } catch (err) {
     confirmOpen.value = false;
     toast.error(err instanceof ApiError ? err.message : "Gagal menyimpan, coba lagi.");

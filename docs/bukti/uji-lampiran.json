@@ -1,0 +1,32 @@
+[
+  {
+    "n": "area lampiran ditemukan",
+    "v": true,
+    "d": "gambar awal=0"
+  },
+  {
+    "n": "Ctrl+V menempel gambar dari clipboard",
+    "v": true,
+    "d": "0 -> 1"
+  },
+  {
+    "n": "seret file dari disk (CDP) menambah lampiran",
+    "v": true,
+    "d": "1 -> 2"
+  },
+  {
+    "n": "pilih file lewat file chooser menambah lampiran",
+    "v": true,
+    "d": "2 -> 3"
+  },
+  {
+    "n": "tempel teks tidak menambah lampiran",
+    "v": true,
+    "d": "3 -> 3"
+  },
+  {
+    "n": "maksimal 5 lampiran per log",
+    "v": true,
+    "d": "akhir=5"
+  }
+]

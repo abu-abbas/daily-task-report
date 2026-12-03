@@ -12,6 +12,7 @@ import { useCreateKendala, useDeleteKendala, useResolveKendala } from "@/composa
 const props = defineProps<{
   taskLogId: number | null;
   items: KendalaItem[];
+  readonly?: boolean; // riwayat orang lain: hanya baca (ADR-0034)
 }>();
 
 const createMutation = useCreateKendala();
@@ -78,7 +79,7 @@ function batalTambah() {
           <CircleCheck v-if="k.status === 'resolved'" class="size-3 stroke-green-500" />
           <span>{{ k.deskripsi }}</span>
         </span>
-        <div class="flex shrink-0 items-center gap-1">
+        <div v-if="!readonly" class="flex shrink-0 items-center gap-1">
           <Tooltip v-if="k.status === 'open'">
             <TooltipTrigger as-child>
               <Button
@@ -124,7 +125,7 @@ function batalTambah() {
     </div>
 
     <Button
-      v-else-if="taskLogId !== null"
+      v-else-if="taskLogId !== null && !readonly"
       type="button"
       size="sm"
       variant="outline"

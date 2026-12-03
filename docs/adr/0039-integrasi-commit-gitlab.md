@@ -1,6 +1,6 @@
 # ADR-0039: Commit GitLab sebagai bukti pendukung laporan
 
-- Status: diterima; rincian implementasi dicatat di bawah.
+- Status: **dibatalkan** (2026-12-03): bergantung pada SSO ([ADR-0038](0038-sso-gitlab.md)) yang dibatalkan; kebutuhannya dipenuhi [ADR-0047](0047-realisasi-dari-commit-gitlab.md) (token personal, commit jadi draft realisasi). Teks di bawah dipertahankan sebagai jejak keputusan.
 - Tanggal: 2026-09-05.
 - Stage utama: [05](../stages/05-kendala-attachment-riwayat.md) (pelengkap attachment/riwayat).
 - Melengkapi: [ADR-0016](0016-attachment.md) (attachment pada log), [ADR-0034](0034-akses-histori.md) (cakupan baca histori).

@@ -1,6 +1,6 @@
 # ADR-0038: Login SSO via GitLab CE self-hosted
 
-- Status: diterima; rincian implementasi dicatat di bawah.
+- Status: **dibatalkan** (2026-12-03, keputusan pemilik): login tetap email+password dan integrasi GitLab memakai token personal ([ADR-0047](0047-realisasi-dari-commit-gitlab.md)), jadi SSO tidak dikerjakan. Teks di bawah dipertahankan sebagai jejak keputusan.
 - Tanggal: 2026-09-05.
 - Stage utama: susulan pada [Stage 1](../stages/01-fondasi-akses.md) — tidak membuka ulang kriteria yang sudah selesai; diimplementasikan sebagai penambahan terpisah.
 - Melengkapi: [ADR-0003](0003-login-session.md), [ADR-0004](0004-hak-akses.md), [ADR-0005](0005-project-keanggotaan.md), [ADR-0033](0033-rangkap-peran.md).

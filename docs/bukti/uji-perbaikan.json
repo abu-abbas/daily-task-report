@@ -1,0 +1,37 @@
+[
+  {
+    "n": "a1 realisasi tersimpan",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "a2 tombol Simpan aktif setelah centang dilepas",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "a3 realisasi terhapus di server",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "b0 izin tersimpan",
+    "v": true,
+    "d": "2026-12-02"
+  },
+  {
+    "n": "b1 kotak hari izin berwarna kuning",
+    "v": true,
+    "d": "bg-amber-400/50"
+  },
+  {
+    "n": "b2 tooltip menyebut jenis izin",
+    "v": true,
+    "d": ""
+  },
+  {
+    "n": "b3 klik membuka detail berisi izin",
+    "v": true,
+    "d": ""
+  }
+]

@@ -6,7 +6,7 @@ Mulai dari [checklist pekerjaan](docs/TODO.md) untuk melihat progres dan langkah
 
 Rancangan layar dapat dibuka di browser melalui [preview Stage 0](docs/stages/00-preview.html). Tersedia contoh mobile/desktop dan light/dark mode; data tidak disimpan.
 
-Stage 1 (fondasi aplikasi dan akses) selesai; lihat [bukti pelaksanaan](docs/stages/01-fondasi-akses.md). Stage 2 (user, project, kalender kerja) hampir selesai — lihat [checklist](docs/TODO.md) untuk detail. Ikuti ADR yang diterima dan ponytail full saat mengerjakan setiap stage.
+Stage 1 (fondasi aplikasi dan akses) selesai; lihat [bukti pelaksanaan](docs/stages/01-fondasi-akses.md). Stage 2 (user, project, kalender kerja) sampai Stage 4 (koreksi, izin, penutupan) selesai; Stage 5 (kendala, attachment, riwayat) hampir selesai — lihat [checklist](docs/TODO.md) untuk detail dan sisanya. Setelah Simpan, Input Harian tetap di halaman (supaya kendala/lampiran bisa langsung ditambah) dan memperingatkan kalau ada perubahan yang belum tersimpan. Ikuti ADR yang diterima dan ponytail full saat mengerjakan setiap stage.
 
 ## Menjalankan aplikasi
 
@@ -43,6 +43,8 @@ Rincian lengkapnya ada di checklist kesiapan produksi; intinya:
 - Jalankan `bun --cwd=server run start` lewat systemd atau Docker. Migration jalan otomatis saat startup, `GET /api/health` bisa dipakai sebagai health check, dan `SIGTERM` menghentikan server dengan rapi.
 - Login gagal dibatasi 10 kali per email dan 50 kali per IP dalam 15 menit (bisa diubah lewat env, lihat `server/.env.example`).
 - Di produksi, token GitLab bersama `GITLAB_SELFHOSTED_PRIVATE_TOKEN` diabaikan; tiap user mengisi token GitLab sendiri.
+
+Setup dari nol, konfigurasi minimum, serta **backup dan restore** (database + attachment) ada di [docs/operasional.md](docs/operasional.md): `scripts/backup.sh` dan `scripts/restore.sh`.
 
 ### Pindah dari SQLite lama
 

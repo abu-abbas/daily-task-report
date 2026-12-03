@@ -23,4 +23,5 @@ Keputusan ini mengatur baca. Kebijakan koreksi laporan pribadi setelah keluar pr
 
 ## Status implementasi
 
-Halaman Riwayat (Stage 5, selesai 2026-09-08) baru mengimplementasikan baris pertama: tenaga ahli membaca riwayat miliknya sendiri, tanpa batas bulan berjalan. Akses supervisi/atasan membaca histori bawahan (baris kedua dan ketiga) **belum dibangun** — belum ada pemilih user atau otorisasi hierarki di aplikasi ini sama sekali, jadi menyusul di putaran terpisah.
+- 2026-09-08: tenaga ahli membaca riwayat sendiri tanpa batas bulan.
+- 2026-12-03: supervisi dan atasan membaca riwayat (heatmap, daftar, detail) dan lampiran bawahan lewat `?userId=`, hanya baca. Cakupan memakai `server/src/cakupan.ts` (`orangDalamCakupan`), tanpa admin. Admin memang boleh melihat **Dashboard tim** atas keputusan pemilik (2026-12-03), tetapi tetap tidak membaca riwayat/lampiran orang lain. Ekspor laporan orang lain belum ada.
