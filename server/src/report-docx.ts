@@ -142,7 +142,7 @@ function buildAktivitasXml(rows: ReportAktivitasRow[]): string {
       cell(para(String(r.no)), widths[0]!),
       cell(para(r.tanggalLabel), widths[1]!),
       cell(para(r.projectNama), widths[2]!),
-      cell(para(r.kegiatan), widths[3]!),
+      cell(para(r.kegiatan) + multiPara(r.kendalaLines ?? []).replace("<w:p/>", ""), widths[3]!),
       cell(multiPara(r.catatanLines), widths[4]!),
       cell(para(r.status), widths[5]!),
       cell(para(r.lampiranNumbers.length > 0 ? r.lampiranNumbers.map((n) => `Lampiran ${n}`).join(", ") : "-"), widths[6]!),

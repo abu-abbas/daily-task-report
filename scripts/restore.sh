@@ -51,7 +51,7 @@ else
   cp -a "$ISI/pglite" "$DATA_DIR/pglite"
 fi
 
-for d in attachments laporan-template; do
+for d in attachments laporan-template laporan-terkirim; do
   if [ -d "$ISI/$d" ]; then
     pindahkan "$DATA_DIR/$d"
     cp -a "$ISI/$d" "$DATA_DIR/$d"

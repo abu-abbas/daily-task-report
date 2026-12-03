@@ -44,7 +44,7 @@ else
   cp -a "$DATA_DIR/pglite" "$ISI/pglite"
 fi
 
-for d in attachments laporan-template; do
+for d in attachments laporan-template laporan-terkirim; do
   [ -d "$DATA_DIR/$d" ] && cp -a "$DATA_DIR/$d" "$ISI/$d"
 done
 

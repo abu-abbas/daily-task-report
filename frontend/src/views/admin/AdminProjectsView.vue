@@ -350,7 +350,7 @@ async function confirmMerge() {
 
           <div class="flex gap-2">
             <Select v-model="selectedUserId">
-              <SelectTrigger class="w-full">
+              <SelectTrigger class="w-full" aria-label="User yang ditambahkan">
                 <SelectValue placeholder="Pilih user" />
               </SelectTrigger>
               <SelectContent>
@@ -378,7 +378,7 @@ async function confirmMerge() {
             Semua task dan anggota project ini dipindah ke project tujuan, lalu usulan ini dihapus.
           </p>
           <Select v-model="mergeTargetId">
-            <SelectTrigger class="w-full">
+            <SelectTrigger class="w-full" aria-label="Project tujuan">
               <SelectValue placeholder="Pilih project tujuan" />
             </SelectTrigger>
             <SelectContent>

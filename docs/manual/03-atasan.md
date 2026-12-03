@@ -99,3 +99,7 @@ Selain Dashboard tim, Anda bisa membaca **Riwayat** tenaga ahli di bawah Anda. B
 - Kalau Anda juga tenaga ahli (peran ganda), isi laporan harian Anda sendiri seperti biasa. Panduan lengkapnya di [Panduan Tenaga Ahli](01-tenaga-ahli.md).
 - Dashboard hanya **melihat**. Atasan tidak menyetujui atau mengubah laporan di aplikasi ini.
 - Kalau Anda sekaligus supervisi, dashboard menggabungkan cakupan kedua peran itu.
+
+## Laporan tim
+
+Di halaman **Laporan** ada kartu **Laporan tim** untuk bulan yang dipilih: daftar tenaga ahli beserta status **Terkirim** atau **Belum dikirim**. Tombol **Unduh** muncul setelah tenaga ahli mengirim laporannya (hanya baca; memakai template milik tenaga ahli tersebut). Cakupan sama dengan Riwayat bawahan.

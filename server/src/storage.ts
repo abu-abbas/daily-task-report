@@ -96,3 +96,22 @@ export function absoluteLaporanTemplatePath(relativePath: string): string {
 export function isZipSignature(bytes: Uint8Array): boolean {
   return bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && (bytes[2] === 0x03 || bytes[2] === 0x05 || bytes[2] === 0x07);
 }
+
+const laporanTerkirimRoot = join(storageDir, "laporan-terkirim");
+
+// Snapshot laporan yang dikirim. Nama unik per kirim (UUID) agar kirim ulang tidak menimpa
+// file yang sedang diunduh; file lama dihapus oleh pemanggil setelah baris DB diperbarui.
+export async function saveLaporanTerkirimFile(userId: number, bulan: string, bytes: Uint8Array): Promise<string> {
+  mkdirSync(laporanTerkirimRoot, { recursive: true });
+  const relative = join("laporan-terkirim", `${userId}-${bulan}-${randomUUID()}.docx`);
+  await Bun.write(join(storageDir, relative), bytes);
+  return relative;
+}
+
+export function deleteLaporanTerkirimFile(relativePath: string): void {
+  safeUnlink(relativePath);
+}
+
+export function absoluteLaporanTerkirimPath(relativePath: string): string {
+  return join(storageDir, relativePath);
+}

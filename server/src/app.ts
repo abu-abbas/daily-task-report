@@ -23,6 +23,12 @@ import { handleCancelLeave, handleSaveLeave } from "./routes/leaves";
 import { handleCreateKendala, handleDeleteKendala, handleResolveKendala } from "./routes/kendala";
 import { handleDeleteAttachment, handleGetAttachmentFile, handleUploadAttachment } from "./routes/attachments";
 import { handleGetActivityHeatmap, handleGetRiwayatDetail, handleListActivityLog, handleListRiwayatOrang } from "./routes/riwayat";
+import {
+  handleDaftarLaporanTim,
+  handleKirimLaporan,
+  handleStatusLaporanSaya,
+  handleUnduhLaporanTerkirim,
+} from "./routes/laporan-terkirim";
 import { handleMonthlyReportPdf, handleMonthlyReportPreview, handleMonthlyReportWord } from "./routes/reports";
 import {
   handleDeleteLaporanTemplate,
@@ -149,6 +155,10 @@ app.get("/api/dashboard", loginRequired, (c) => handleGetDashboard(c.req.raw));
 app.get("/api/reports/monthly", loginRequired, (c) => handleMonthlyReportPdf(c.req.raw));
 app.get("/api/reports/monthly-word", loginRequired, (c) => handleMonthlyReportWord(c.req.raw));
 app.get("/api/reports/monthly-preview", loginRequired, (c) => handleMonthlyReportPreview(c.req.raw));
+app.post("/api/laporan-terkirim", loginRequired, (c) => handleKirimLaporan(c.req.raw));
+app.get("/api/laporan-terkirim/saya", loginRequired, (c) => handleStatusLaporanSaya(c.req.raw));
+app.get("/api/laporan-terkirim/tim", loginRequired, (c) => handleDaftarLaporanTim(c.req.raw));
+app.get("/api/laporan-terkirim/:userId/file", loginRequired, (c) => handleUnduhLaporanTerkirim(c.req.raw, c.req.param("userId")));
 app.get("/api/laporan-template", loginRequired, (c) => handleGetMyLaporanTemplate(c.req.raw));
 app.post("/api/laporan-template", loginRequired, (c) => handleUploadLaporanTemplate(c.req.raw));
 app.delete("/api/laporan-template", loginRequired, (c) => handleDeleteLaporanTemplate(c.req.raw));

@@ -222,7 +222,7 @@ function submit() {
         <p class="text-sm text-muted-foreground">Commit tanggal {{ formatTanggalPanjang(tanggal) }}, milik akunmu sendiri.</p>
 
         <Select v-model="projectId">
-          <SelectTrigger class="w-full">
+          <SelectTrigger class="w-full" aria-label="Project tujuan">
             <SelectValue placeholder="Pilih project tujuan" />
           </SelectTrigger>
           <SelectContent>

@@ -12,11 +12,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import MiniMarkdownText from "@/components/input-harian/MiniMarkdownText.vue";
 import TimesheetPreview from "@/components/reports/TimesheetPreview.vue";
+import LaporanTimCard from "@/components/reports/LaporanTimCard.vue";
 import DetailLaporanPanel from "@/components/reports/DetailLaporanPanel.vue";
 import { LOCALE } from "@/lib/locale";
 import { monthlyReportWordUrl } from "@/lib/api";
 import { useMonthlyReportPreviewQuery } from "@/composables/useReports";
 import { useLaporanTemplateQuery } from "@/composables/useLaporanTemplate";
+import { useKirimLaporan, useStatusLaporanSayaQuery } from "@/composables/useLaporanTerkirim";
+import { ApiError } from "@/lib/api";
+import { toast } from "vue-sonner";
+import { useMe } from "@/composables/useAuth";
 
 function bulanSekarangStr(): string {
   const now = new Date();
@@ -78,6 +83,23 @@ const preview = computed(() => previewQuery.data.value);
 // diunggah — dicek di sini juga (bukan cuma diserahkan ke server) supaya user diarahkan ke tab
 // "Detail Laporan" alih-alih baru tahu lewat halaman error JSON mentah setelah klik unduh.
 const laporanTemplateQuery = useLaporanTemplateQuery();
+const statusKirimQuery = useStatusLaporanSayaQuery(bulanTerpilih);
+const kirimMutation = useKirimLaporan();
+const me = useMe();
+const punyaLaporanSendiri = computed(() => me.data.value?.user.roles.includes("tenaga_ahli") ?? false);
+const waktuKirimFmt = new Intl.DateTimeFormat(LOCALE, { dateStyle: "medium", timeStyle: "short" });
+const dikirimAtLabel = computed(() => {
+  const v = statusKirimQuery.data.value?.dikirimAt;
+  return v ? waktuKirimFmt.format(new Date(v)) : null;
+});
+async function kirim() {
+  try {
+    await kirimMutation.mutateAsync(bulanTerpilih.value);
+    toast.success(`Laporan ${bulanTerpilihLabel.value} terkirim. Atasan dan supervisi kini bisa melihatnya.`);
+  } catch (err) {
+    toast.error(err instanceof ApiError ? err.message : "Gagal mengirim laporan.");
+  }
+}
 const siapUnduh = computed(() => laporanTemplateQuery.data.value?.template != null);
 
 function tanggalKosongLabel(tanggal: string): string {
@@ -193,7 +215,17 @@ function catatanUntukPratinjau(catatan: string): string {
           Unduh laporan (Word)
         </a>
       </Button>
+      <Button v-if="preview && siapUnduh" variant="secondary" :disabled="kirimMutation.isPending.value" @click="kirim">
+        {{ dikirimAtLabel ? "Kirim ulang laporan" : "Kirim laporan" }}
+      </Button>
     </div>
+
+    <p v-if="punyaLaporanSendiri" class="text-sm text-muted-foreground" data-testid="status-kirim">
+      <template v-if="dikirimAtLabel">Terkirim pada {{ dikirimAtLabel }}. Atasan dan supervisi bisa melihat versi yang terkirim.</template>
+      <template v-else>Belum dikirim — saat ini hanya Anda yang bisa melihat laporan {{ bulanTerpilihLabel }}.</template>
+    </p>
+
+    <LaporanTimCard :bulan="bulanTerpilih" :bulan-label="bulanTerpilihLabel" />
 
     <Empty v-if="!sudahTampil" class="border">
       <EmptyHeader>

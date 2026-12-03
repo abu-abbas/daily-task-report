@@ -51,6 +51,7 @@ function parseBlocks(text: string, interactive: boolean, onToggle: (lineIndex: n
             type: "checkbox",
             checked,
             disabled: !interactive,
+            "aria-label": checkboxMatch[2] || (checked ? "Selesai" : "Belum selesai"),
             class: "mt-0.5 size-3.5 shrink-0 accent-primary disabled:cursor-default",
             onChange: interactive ? () => onToggle(index) : undefined,
           }),

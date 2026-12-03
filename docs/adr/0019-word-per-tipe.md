@@ -20,7 +20,7 @@ Template belum tersedia. Jangan menganggap semua tipe menggunakan satu layout at
 
 Selesai 2026-09-08. Sebelum template Word asli tersedia, dibangun cicilan awal berupa ekspor **PDF generik satu layout** (bukan per tipe programmer) — tujuannya validasi data laporan (task, tanggal, catatan, lampiran, status, kalender kerja), bukan hasil akhir. Keputusan:
 
-- Cakupan akses: diri sendiri saja (generate laporan bulanan milik sendiri), sama seperti Riwayat. Akses admin/atasan generate laporan orang lain belum dibangun.
+- Cakupan akses: diri sendiri saja (generate laporan bulanan milik sendiri), sama seperti Riwayat. Laporan orang lain tidak digenerate ulang: pembaca mengunduh snapshot yang sudah "dikirim" pemiliknya (ADR-0034).
 - Isi laporan mengikuti 3 contoh dokumen nyata yang dikirim user (bukan tebakan): timesheet Gantt (task × tanggal, warna merah=libur/kuning=izin/abu=ada realisasi), tabel "Aktifitas Pekerjaan/Kegiatan" (satu baris per log realisasi, kolom Status dari `tasks.status`), dan lampiran hasil kerja (gambar + caption bernomor).
 - Rencana tidak ikut jadi baris tabel aktifitas — laporan ini murni "hasil pekerjaan" yang sudah dikerjakan. Kendala tidak ditampilkan — tidak ada di contoh dokumen.
 - `pdf-lib` dipakai murni (bukan render HTML-ke-PDF) karena tabel/warna kustom dan embed gambar JPG/PNG langsung dari file attachment yang sudah ada — tanpa dependency headless-browser tambahan.

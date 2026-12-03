@@ -122,7 +122,7 @@ function submit() {
 <template>
   <form class="grid gap-3" @submit.prevent="submit">
     <Select v-model="projectSelection">
-      <SelectTrigger class="w-full">
+      <SelectTrigger class="w-full" aria-label="Project">
         <SelectValue placeholder="Pilih project" />
       </SelectTrigger>
       <SelectContent>
@@ -158,7 +158,7 @@ function submit() {
     </p>
 
     <Select v-if="mode === 'existing'" v-model="taskId" :disabled="!projectId">
-      <SelectTrigger class="w-full">
+      <SelectTrigger class="w-full" aria-label="Task">
         <SelectValue placeholder="Pilih task" />
       </SelectTrigger>
       <SelectContent>

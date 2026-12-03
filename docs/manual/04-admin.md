@@ -130,3 +130,7 @@ Arahkan kursor ke baris libur, klik ikon **tempat sampah**, lalu konfirmasi.
 
 - Hapus atau nonaktifkan user.
 - Fitur lupa password mandiri (gunakan reset password lewat Kelola user).
+
+## Laporan tim
+
+Di halaman **Laporan** ada kartu **Laporan tim** untuk bulan yang dipilih: daftar tenaga ahli beserta status **Terkirim** atau **Belum dikirim**. Tombol **Unduh** muncul setelah tenaga ahli mengirim laporannya (hanya baca; memakai template milik tenaga ahli tersebut). Cakupan sama dengan Riwayat bawahan, untuk admin semua tenaga ahli.

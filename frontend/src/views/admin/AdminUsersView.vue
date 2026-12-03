@@ -254,7 +254,7 @@ async function confirmSave() {
             <div class="grid gap-2">
               <Label>Atasan</Label>
               <Select v-model="atasanId">
-                <SelectTrigger class="w-full">
+                <SelectTrigger class="w-full" aria-label="Atasan">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -269,7 +269,7 @@ async function confirmSave() {
             <div class="grid gap-2">
               <Label>Supervisi</Label>
               <Select v-model="supervisiId">
-                <SelectTrigger class="w-full">
+                <SelectTrigger class="w-full" aria-label="Supervisi">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
