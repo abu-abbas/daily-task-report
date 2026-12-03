@@ -28,6 +28,11 @@ const router = createRouter({
       component: () => import("@/views/RiwayatView.vue"),
     },
     {
+      path: "/dashboard",
+      name: "dashboard",
+      component: () => import("@/views/DashboardView.vue"),
+    },
+    {
       path: "/laporan",
       name: "laporan",
       component: () => import("@/views/LaporanView.vue"),

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useRoute } from "vue-router";
-import { ClipboardList, FileText, FolderKanban, History, Home, ShieldCheck, X } from "@lucide/vue";
+import { ClipboardList, FileText, FolderKanban, History, Home, LayoutDashboard, ShieldCheck, X } from "@lucide/vue";
 import { Button } from "@/components/ui/button";
 import { useMe } from "@/composables/useAuth";
 import { useMyProjectsQuery } from "@/composables/useProjects";
@@ -28,6 +28,11 @@ const projects = computed(() => myProjectsQuery.data.value?.projects ?? []);
 const route = useRoute();
 const me = useMe();
 const { isMobile, setOpenMobile } = useSidebar();
+// Dashboard tim hanya untuk atasan/supervisi (server tetap menolak peran lain dengan 403).
+const bisaLihatDashboard = computed(() => {
+  const roles = me.data.value?.user.roles ?? [];
+  return roles.includes("atasan") || roles.includes("supervisi");
+});
 </script>
 
 <template>
@@ -66,6 +71,14 @@ const { isMobile, setOpenMobile } = useSidebar();
             <RouterLink to="/riwayat">
               <History />
               <span>Riwayat</span>
+            </RouterLink>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+        <SidebarMenuItem v-if="bisaLihatDashboard">
+          <SidebarMenuButton as-child :is-active="route.name === 'dashboard'" class="h-11 md:h-8" @click="setOpenMobile(false)">
+            <RouterLink to="/dashboard">
+              <LayoutDashboard />
+              <span>Dashboard tim</span>
             </RouterLink>
           </SidebarMenuButton>
         </SidebarMenuItem>
