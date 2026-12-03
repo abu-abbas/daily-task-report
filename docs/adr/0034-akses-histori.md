@@ -25,3 +25,7 @@ Keputusan ini mengatur baca. Kebijakan koreksi laporan pribadi setelah keluar pr
 
 - 2026-09-08: tenaga ahli membaca riwayat sendiri tanpa batas bulan.
 - 2026-12-03: supervisi dan atasan membaca riwayat (heatmap, daftar, detail) dan lampiran bawahan lewat `?userId=`, hanya baca. Cakupan memakai `server/src/cakupan.ts` (`orangDalamCakupan`), tanpa admin. Admin memang boleh melihat **Dashboard tim** atas keputusan pemilik (2026-12-03), tetapi tetap tidak membaca riwayat/lampiran orang lain. Ekspor laporan orang lain belum ada.
+
+## Keputusan tambahan (2026-12-03): unduh laporan orang lain
+
+Fitur unduh laporan Word milik orang lain **ditunda** (belum dikerjakan). Saat nanti dikerjakan, pemilik memutuskan **admin boleh** melakukannya, tidak dikecualikan seperti di Riwayat dan lampiran. Cakupan dan template yang dipakai (milik bawahan atau pengunduh) belum diputuskan. Aturan Riwayat/lampiran di atas tidak berubah (admin tetap tidak membaca).
