@@ -556,3 +556,15 @@ export const fetchDashboard = (filter: DashboardFilter) => {
   if (filter.userId) params.set("userId", String(filter.userId));
   return api<DashboardData>(`/dashboard?${params}`);
 };
+
+// Kirim laporan (ADR-0034): bawahan kirim dulu, baru atasan/supervisi/admin bisa unduh.
+export interface LaporanTim {
+  bulan: string;
+  orang: { id: number; nama: string; dikirimAt: string | null }[];
+}
+export const kirimLaporan = (bulan: string) =>
+  api<{ bulan: string; dikirimAt: string }>("/laporan-terkirim", { method: "POST", body: JSON.stringify({ bulan }) });
+export const fetchStatusLaporanSaya = (bulan: string) =>
+  api<{ bulan: string; dikirimAt: string | null }>(`/laporan-terkirim/saya?bulan=${bulan}`);
+export const fetchLaporanTim = (bulan: string) => api<LaporanTim>(`/laporan-terkirim/tim?bulan=${bulan}`);
+export const laporanTerkirimUrl = (userId: number, bulan: string) => `/api/laporan-terkirim/${userId}/file?bulan=${bulan}`;

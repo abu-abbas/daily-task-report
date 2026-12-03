@@ -8,6 +8,13 @@
       "when": 1791586531309,
       "tag": "0000_baseline",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796283577373,
+      "tag": "0001_laporan_terkirim",
+      "breakpoints": true
     }
   ]
 }

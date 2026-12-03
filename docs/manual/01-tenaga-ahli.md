@@ -336,6 +336,10 @@ Grid kegiatan per tanggal dalam satu bulan, untuk melihat sebaran kerja sekilas.
 
 ![Tab Timesheet](img/33-laporan-timesheet.png)
 
+### Kirim laporan
+
+Setelah pratinjau dicek, tekan **Kirim laporan**. Sebelum dikirim, hanya Anda yang bisa melihat laporan bulan itu. Setelah dikirim, atasan, supervisi, dan admin bisa mengunduh versi yang terkirim. Di bawah judul halaman tertera status **Terkirim pada …**. Jika data berubah, tekan **Kirim ulang laporan**; versi lama diganti. Butuh template Word terlebih dahulu.
+
 ### Tab Detail Laporan
 
 Berisi dua bagian yang melengkapi laporan.

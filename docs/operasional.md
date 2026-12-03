@@ -38,6 +38,7 @@ Selengkapnya: `server/.env.example` dan bagian "Menjalankan di server" di [READM
 | Database | `DATA_DIR/pglite` | PGlite |
 | Attachment (lampiran gambar) | `DATA_DIR/attachments` | keduanya |
 | Template Word tenaga ahli | `DATA_DIR/laporan-template` | keduanya |
+| Laporan Word yang sudah dikirim | `DATA_DIR/laporan-terkirim` | keduanya |
 
 `DATA_DIR/logs` tidak dibackup. Database dan file harus dibackup **bersamaan**: tabel `attachments` hanya menyimpan path, jadi database tanpa file (atau sebaliknya) membuat lampiran hilang.
 
@@ -60,7 +61,7 @@ scripts/restore.sh backup/laporan-backup-20261203-121803.tar.gz
 ```
 
 - Mode ditentukan isi arsip dan harus cocok dengan `DATABASE_URL` saat ini (arsip Postgres perlu `DATABASE_URL`, arsip PGlite perlu `DATABASE_URL` kosong).
-- Tanpa `--timpa`, skrip menolak jika tujuan sudah berisi data (database Postgres yang sudah punya tabel, atau folder `pglite`/`attachments`/`laporan-template` yang sudah ada), dan tidak mengubah apa pun.
+- Tanpa `--timpa`, skrip menolak jika tujuan sudah berisi data (database Postgres yang sudah punya tabel, atau folder `pglite`/`attachments`/`laporan-template`/`laporan-terkirim` yang sudah ada), dan tidak mengubah apa pun.
 - Dengan `--timpa`, folder lama tidak dihapus tetapi dipindah ke `<nama>.sebelum-restore-<waktu>`; di Postgres tabel diganti isi backup (`pg_restore --clean --if-exists`).
 - Setelah restore, jalankan server lagi. Migration yang belum ada di backup lama otomatis dijalankan saat startup.
 

@@ -96,3 +96,7 @@ Selain Dashboard tim, Anda bisa membaca **Riwayat** tenaga ahli di bawah Anda. B
 
 - Kalau Anda juga tenaga ahli (peran ganda), isi laporan harian Anda sendiri seperti biasa. Panduan lengkapnya di [Panduan Tenaga Ahli](01-tenaga-ahli.md).
 - Dashboard hanya **melihat**. Untuk mengubah data seseorang, orang itu sendiri yang mengisinya lewat Input Harian.
+
+## Laporan tim
+
+Di halaman **Laporan** ada kartu **Laporan tim** untuk bulan yang dipilih: daftar tenaga ahli beserta status **Terkirim** atau **Belum dikirim**. Tombol **Unduh** muncul setelah tenaga ahli mengirim laporannya (hanya baca; memakai template milik tenaga ahli tersebut). Cakupan sama dengan Riwayat bawahan.

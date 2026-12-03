@@ -235,6 +235,21 @@ export const laporanTemplate = pgTable("laporan_template", {
   uploaded_at: timestamp("uploaded_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
 });
 
+// Snapshot laporan Word yang sudah "dikirim" tenaga ahli untuk satu bulan. Atasan/supervisi/admin
+// hanya bisa melihat laporan yang sudah ada barisnya di sini (ADR-0034); kirim ulang menimpa.
+export const laporanTerkirim = pgTable(
+  "laporan_terkirim",
+  {
+    user_id: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    bulan: text("bulan").notNull(), // YYYY-MM
+    file_path: text("file_path").notNull(),
+    dikirim_at: timestamp("dikirim_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.user_id, t.bulan] })],
+);
+
 export const taskLogCommits = pgTable(
   "task_log_commits",
   {

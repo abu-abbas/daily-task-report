@@ -65,6 +65,7 @@ Daftar lengkap fitur yang ada saat ini dan di panduan mana penjelasannya.
 | Menyimpan, konfirmasi, peringatan perubahan | Semua | [Menyimpan](01-tenaga-ahli.md#menyimpan) |
 | Riwayat (heatmap, daftar, detail, edit) | Semua | [Riwayat](01-tenaga-ahli.md#riwayat) |
 | Laporan bulanan (pratinjau, timesheet, saran, template, unduh Word) | Semua | [Laporan](01-tenaga-ahli.md#laporan-bulanan) |
+| Laporan tim (unduh laporan yang sudah dikirim) | Supervisi, atasan, admin | [01 — Tenaga ahli](01-tenaga-ahli.md#kirim-laporan) |
 | Dashboard tim (filter, task nyangkut, kegiatan tim) | Supervisi, atasan, admin (semua tenaga ahli) | [Supervisi](02-supervisi.md), [Atasan](03-atasan.md), [Admin](04-admin.md#dashboard-tim) |
 | Riwayat bawahan (hanya baca) | Supervisi, atasan | [Supervisi](02-supervisi.md#riwayat-bawahan), [Atasan](03-atasan.md#riwayat-bawahan) |
 | Kelola user | Admin | [Admin](04-admin.md#kelola-user) |

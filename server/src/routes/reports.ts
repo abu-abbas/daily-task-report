@@ -39,7 +39,7 @@ function daysInMonth(bulan: string): number {
   return new Date(Date.UTC(y, m, 0)).getUTCDate();
 }
 
-function slug(nama: string): string {
+export function slug(nama: string): string {
   return nama
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -235,15 +235,9 @@ export async function handleMonthlyReportPdf(req: Request): Promise<Response> {
 // digambar dari nol seperti PDF. Cover/Pendahuluan/Ruang Lingkup/Penutup sudah statis di dalam
 // file template masing-masing orang; di sini cuma isi placeholder nama/timesheet/tabel
 // aktifitas/lampiran/saran. Tidak ada gate — saran kosong cukup dirender kosong.
-export async function handleMonthlyReportWord(req: Request): Promise<Response> {
-  const ctx = await requireLogin(req);
-  if (ctx instanceof Response) return ctx;
-
-  const url = new URL(req.url);
-  const bulan = url.searchParams.get("bulan");
-  if (!bulan || !BULAN_RE.test(bulan)) return errorResponse(400, "Format bulan tidak valid (YYYY-MM).");
-
-  const templatePath = await getLaporanTemplatePath(ctx.user.id);
+// Dipakai unduhan sendiri DAN "kirim laporan": template milik pemilik laporan (userId).
+export async function buildLaporanWordBytes(userId: number, nama: string, bulan: string): Promise<Uint8Array | Response> {
+  const templatePath = await getLaporanTemplatePath(userId);
   if (!templatePath) {
     return errorResponse(409, "Anda belum mengunggah template Word. Unggah dulu sebelum mengunduh laporan.");
   }
@@ -253,7 +247,7 @@ export async function handleMonthlyReportWord(req: Request): Promise<Response> {
     .catch(() => null);
   if (!templateBytes) return errorResponse(404, "File template tidak ditemukan di disk.");
 
-  const agg = await aggregateMonthlyReport(ctx.user.id, bulan);
+  const agg = await aggregateMonthlyReport(userId, bulan);
   const { lampiran, aktivitas } = await buildLampiranDanAktivitas(agg);
 
   const [tahun] = bulan.split("-");
@@ -264,7 +258,7 @@ export async function handleMonthlyReportWord(req: Request): Promise<Response> {
   try {
     bytes = buildMonthlyReportDocx(templateBytes, {
       tahun: tahun!,
-      namaUser: ctx.user.nama,
+      namaUser: nama,
       // Nama bulan SAJA (bukan agg.bulanLabel yang "September 2026") — tahun sudah ada
       // terpisah di {TA}. Kapital semua karena teks statis "BULAN" di template juga kapital.
       bulanLabel: bulanSajaLabel(bulan).toUpperCase(),
@@ -274,7 +268,7 @@ export async function handleMonthlyReportWord(req: Request): Promise<Response> {
       taskDatesWorked: agg.taskDatesWorked,
       aktivitas,
       lampiran,
-      saranLines: await getSaranLines(ctx.user.id, bulan),
+      saranLines: await getSaranLines(userId, bulan),
     });
   } catch (err) {
     // Template rusak/tidak sesuai format docx yang bisa dibaca docxtemplater — pesan jelas,
@@ -282,6 +276,21 @@ export async function handleMonthlyReportWord(req: Request): Promise<Response> {
     // gagal kalau ternyata memang tidak valid).
     return errorResponse(400, err instanceof Error ? `Template Word tidak valid: ${err.message}` : "Template Word tidak valid.");
   }
+
+  return bytes;
+}
+
+export async function handleMonthlyReportWord(req: Request): Promise<Response> {
+  const ctx = await requireLogin(req);
+  if (ctx instanceof Response) return ctx;
+
+  const url = new URL(req.url);
+  const bulan = url.searchParams.get("bulan");
+  if (!bulan || !BULAN_RE.test(bulan)) return errorResponse(400, "Format bulan tidak valid (YYYY-MM).");
+
+  const built = await buildLaporanWordBytes(ctx.user.id, ctx.user.nama, bulan);
+  if (built instanceof Response) return built;
+  const bytes = built;
 
   const docxBuffer = new ArrayBuffer(bytes.byteLength);
   new Uint8Array(docxBuffer).set(bytes);
