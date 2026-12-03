@@ -13,6 +13,7 @@ const pageTitle = computed(() => ({
   input: "Input harian",
   riwayat: "Riwayat",
   laporan: "Laporan",
+  dashboard: "Dashboard tim",
   "admin-users": "Kelola user",
   "admin-projects": "Kelola project",
 }[String(route.name)] ?? "Ruang kerja"));

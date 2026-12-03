@@ -1,0 +1,77 @@
+[
+  {
+    "nama": "A1 setelah Simpan tetap di /input",
+    "ok": true,
+    "info": "http://localhost:5173/input"
+  },
+  {
+    "nama": "A2 tombol Lampiran muncul setelah simpan",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "C1 tempel (Ctrl+V) gambar -> terunggah",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "C2 seret-lepas gambar -> terunggah",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "C3 file non-gambar ditolak dengan pesan",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "C3b file ditolak tidak muncul sebagai lampiran",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "B1 pindah halaman dengan perubahan -> muncul peringatan",
+    "ok": true,
+    "info": "Ada perubahan yang belum disimpan. Tinggalkan halaman ini?"
+  },
+  {
+    "nama": "B2 batal -> tetap di /input",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "B3 tanpa perubahan -> pindah halaman tanpa peringatan",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "D1 tenaga ahli: GET /api/dashboard = 403",
+    "ok": true,
+    "info": "403"
+  },
+  {
+    "nama": "D2 tenaga ahli: tidak ada menu Dashboard tim",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "D3 atasan: menu Dashboard tim tampil",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "D4 atasan melihat kegiatan Tono Tenaga",
+    "ok": true,
+    "info": ""
+  },
+  {
+    "nama": "D5 supervisi: GET /api/dashboard = 200",
+    "ok": true,
+    "info": "200"
+  },
+  {
+    "nama": "D6 admin tanpa peran atasan/supervisi: 403 (keputusan default agen)",
+    "ok": true,
+    "info": "403"
+  }
+]
