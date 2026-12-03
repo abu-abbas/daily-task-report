@@ -65,7 +65,14 @@ export async function handleGetActivityHeatmap(req: Request, hariIniOverride?: s
 
   const hari = rows.map((r) => ({ tanggal: r.tanggal, realisasiCount: r.c }));
 
-  return json({ dari, sampai, hari });
+  // Hari izin/cuti/sakit ikut dikirim sebagai penanda terpisah (warna kotak tetap dari realisasi),
+  // supaya hari tanpa realisasi karena izin tidak tampak seperti hari bolos.
+  const izin = await db
+    .select({ tanggal: leaves.tanggal, jenis: leaves.jenis })
+    .from(leaves)
+    .where(and(eq(leaves.user_id, ctx.user.id), gte(leaves.tanggal, dari), lte(leaves.tanggal, sampai)));
+
+  return json({ dari, sampai, hari, izin });
 }
 
 interface ActivityLogRow {

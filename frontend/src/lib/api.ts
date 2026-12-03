@@ -332,9 +332,14 @@ export interface ActivityHeatmapHari {
   realisasiCount: number;
 }
 
+export interface ActivityHeatmapIzin {
+  tanggal: string;
+  jenis: "cuti" | "sakit" | "izin";
+}
+
 export const fetchActivityHeatmap = (projectId?: number) => {
   const query = projectId ? `?projectId=${projectId}` : "";
-  return api<{ dari: string; sampai: string; hari: ActivityHeatmapHari[] }>(`/activity-heatmap${query}`);
+  return api<{ dari: string; sampai: string; hari: ActivityHeatmapHari[]; izin: ActivityHeatmapIzin[] }>(`/activity-heatmap${query}`);
 };
 
 // Daftar realisasi lintas waktu (tidak dibatasi rentang heatmap), terbaru dulu, dipaginasi lazy

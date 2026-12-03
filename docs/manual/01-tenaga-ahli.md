@@ -263,7 +263,7 @@ Klik **Ya, simpan**. Penyimpanan bersifat **semua atau tidak sama sekali**: kala
 
 **Perubahan belum tersimpan.** Kalau Anda berpindah halaman atau menutup tab saat masih ada perubahan yang belum disimpan, browser meminta konfirmasi dulu supaya pekerjaan tidak hilang tanpa sengaja.
 
-> Tombol **Simpan** baru aktif kalau ada sesuatu yang disimpan, yaitu realisasi yang dicentang, draft, atau perubahan izin. Menghilangkan centang satu-satunya realisasi tanpa perubahan lain tidak membuat tombol aktif.
+> Tombol **Simpan** aktif kalau ada sesuatu yang disimpan: realisasi yang dicentang, draft, perubahan izin, atau centang realisasi tersimpan yang dilepas (membatalkan realisasi).
 
 ---
 
@@ -273,7 +273,7 @@ Riwayat menampilkan aktivitas realisasi Anda selama 12 bulan terakhir.
 
 ![Halaman Riwayat](img/25-riwayat.png)
 
-**Heatmap aktivitas.** Tiap kotak adalah satu hari. Makin pekat warnanya, makin banyak realisasi pada hari itu. Arahkan kursor ke kotak untuk melihat jumlah dan tanggalnya.
+**Heatmap aktivitas.** Tiap kotak adalah satu hari. Makin pekat warnanya, makin banyak realisasi pada hari itu. Arahkan kursor ke kotak untuk melihat jumlah dan tanggalnya. Kotak kuning berarti hari izin tanpa realisasi.
 
 ![Tooltip heatmap](img/27-riwayat-tooltip-heatmap.png)
 
@@ -298,7 +298,7 @@ Untuk tanggal di **bulan berjalan**, ada tombol **Edit laporan ini** yang membuk
 
 ![Detail dengan tombol edit](img/29c-riwayat-detail-edit.png)
 
-> Hari yang hanya berisi izin (tanpa realisasi) tampil kosong di heatmap. Jika kotaknya diklik, daftar menyatakan tidak ada realisasi. Info izinnya tidak ikut tampil di Riwayat saat ini.
+> Hari izin, cuti, atau sakit yang tidak punya realisasi diberi warna **kuning** di heatmap, dan tooltip-nya menyebut jenisnya. Klik kotak itu untuk membuka detail izin.
 >
 > ![Hari izin di Riwayat](img/29b-riwayat-tanggal-izin.png)
 

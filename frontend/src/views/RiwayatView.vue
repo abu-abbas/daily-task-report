@@ -29,6 +29,13 @@ const heatmapQuery = useActivityHeatmapQuery(projectIdFilter);
 // bisa buka Dialog). Klik kotak yang sama lagi membatalkan filter.
 const tanggalFilterHeatmap = ref<string | null>(null);
 function pilihTanggalHeatmap(tanggal: string) {
+  // Hari izin tanpa realisasi tidak punya baris di daftar: langsung buka detailnya.
+  const adaIzin = heatmapQuery.data.value?.izin?.some((i) => i.tanggal === tanggal);
+  const adaRealisasi = heatmapQuery.data.value?.hari.some((h) => h.tanggal === tanggal && h.realisasiCount > 0);
+  if (adaIzin && !adaRealisasi) {
+    bukaTanggal(tanggal);
+    return;
+  }
   tanggalFilterHeatmap.value = tanggalFilterHeatmap.value === tanggal ? null : tanggal;
 }
 
@@ -77,6 +84,7 @@ const detailRencana = computed(() =>
     <ActivityHeatmap
       v-else-if="heatmapQuery.data.value"
       :hari="heatmapQuery.data.value.hari"
+      :izin="heatmapQuery.data.value.izin"
       :dari="heatmapQuery.data.value.dari"
       :sampai="heatmapQuery.data.value.sampai"
       @select-tanggal="pilihTanggalHeatmap"
