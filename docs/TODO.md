@@ -19,7 +19,7 @@ ADR menjadi sumber keputusan, file stage menjadi sumber kriteria selesai, dan ha
 - [x] Dokumentasikan keputusan dalam ADR dan rencana Stage 0–8.
 - [x] Hubungkan repo ke GitHub dan push commit dokumentasi awal.
 - [x] Aktifkan hook Conventional Commits dan verifikasi pesan valid/invalid; bukti pada [ADR-0027](adr/0027-hook-conventional-commits.md).
-- [ ] Commit dan push perubahan tooling hook serta dokumentasi setelah siap dikirim. Ini belum dilakukan dan tidak menghalangi rancangan Stage 0.
+- [x] Commit dan push perubahan tooling hook serta dokumentasi (hook `.githooks` dan `commitlint.config.js` sudah ter-commit dan terpush; hook aktif memvalidasi tiap commit).
 
 ## Stage 0 (selesai) — arsip keputusan dasar
 
@@ -43,7 +43,7 @@ Langkah berikutnya: lanjut Stage 5 (kendala, attachment, riwayat). Template Word
 - [x] **[Stage 2 — User, project, kalender](stages/02-user-project.md):** Selesai — pengelolaan user, project, keanggotaan, dan kalender/libur end-to-end (backend+frontend+test); kriteria pembatasan pencatatan di luar keanggotaan terverifikasi lewat endpoint Stage 3.
 - [x] **[Stage 3 — Input harian](stages/03-input-harian.md):** Selesai — checklist realisasi, kerjaan tambahan, cold start, rencana manual, dan simpan atomik, end-to-end (backend+frontend+test) dan diverifikasi visual di browser (mobile/laptop, light/dark).
 - [x] **[Stage 4 — Koreksi, izin, penutupan](stages/04-koreksi-izin-penutupan.md):** Selesai — pilih tanggal laporan/edit/izin dan penutupan task eksplisit, end-to-end (backend+frontend+test) dan diverifikasi visual di browser.
-- [ ] **[Stage 5 — Kendala, attachment, riwayat](stages/05-kendala-attachment-riwayat.md):** resolve kendala, upload gambar tervalidasi, akses file, serta detail laporan per tanggal.
+- [ ] **[Stage 5 — Kendala, attachment, riwayat](stages/05-kendala-attachment-riwayat.md):** hampir selesai — kendala, attachment, riwayat baca-sendiri, dan impor commit GitLab (PAT, ADR-0047) sudah jalan. Belum dicentang karena sisa: akses supervisi/atasan membaca riwayat bawahan (inti ADR-0034) dan tautan commit lewat SSO (ADR-0039, menunggu ADR-0038). Catatan UX: setelah Simpan, Input Harian tetap di halaman dan memperingatkan perubahan yang belum tersimpan.
 - [ ] **[Stage 6 — Dashboard](stages/06-dashboard.md):** rekap sesuai tim dan indikator task nyangkut berdasarkan kalender kerja.
 - [ ] **[Stage 7 — Word per tipe programmer](stages/07-ekspor-word.md):** terima template, selesaikan Q-06, lalu verifikasi ekspor per orang/bulan untuk setiap tipe yang disepakati.
 - [ ] **[Stage 8 — Verifikasi lokal](stages/08-verifikasi-lokal.md):** uji alur lengkap, hak akses, kalender/batas bulan, kedua tema, serta backup/restore database dan attachment.
