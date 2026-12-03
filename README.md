@@ -44,6 +44,8 @@ Rincian lengkapnya ada di checklist kesiapan produksi; intinya:
 - Login gagal dibatasi 10 kali per email dan 50 kali per IP dalam 15 menit (bisa diubah lewat env, lihat `server/.env.example`).
 - Di produksi, token GitLab bersama `GITLAB_SELFHOSTED_PRIVATE_TOKEN` diabaikan; tiap user mengisi token GitLab sendiri.
 
+Setup dari nol, konfigurasi minimum, serta **backup dan restore** (database + attachment) ada di [docs/operasional.md](docs/operasional.md): `scripts/backup.sh` dan `scripts/restore.sh`.
+
 ### Pindah dari SQLite lama
 
 Data dari versi SQLite (`data/app.db`) disalin sekali ke database yang masih kosong (PGlite lokal, atau Postgres dari `DATABASE_URL`):

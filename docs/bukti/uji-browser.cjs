@@ -95,7 +95,7 @@ async function login(page, email, pw) {
   // D. admin
   await login(page, 'admin@uji.test', 'uji-admin-123');
   const ra = await page.evaluate(() => fetch('/api/dashboard').then(x => x.status));
-  cek('D6 admin tanpa peran atasan/supervisi: 403 (keputusan default agen)', ra === 403, String(ra));
+  cek('D6 admin boleh melihat Dashboard (keputusan pemilik 2026-12-03): 200', ra === 200, String(ra));
 
   // mobile + dark: input harian
   const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: 'dark' });

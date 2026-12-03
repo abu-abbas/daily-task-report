@@ -46,7 +46,7 @@ Langkah berikutnya: lanjut Stage 5 (kendala, attachment, riwayat). Template Word
 - [ ] **[Stage 5 — Kendala, attachment, riwayat](stages/05-kendala-attachment-riwayat.md):** hampir selesai — kendala, attachment, riwayat baca-sendiri, dan impor commit GitLab (PAT, ADR-0047) sudah jalan. Belum dicentang karena sisa: akses supervisi/atasan membaca riwayat bawahan (inti ADR-0034) dan tautan commit lewat SSO (ADR-0039, menunggu ADR-0038). Catatan UX: setelah Simpan, Input Harian tetap di halaman dan memperingatkan perubahan yang belum tersimpan.
 - [ ] **[Stage 6 — Dashboard](stages/06-dashboard.md):** rekap sesuai tim dan indikator task nyangkut berdasarkan kalender kerja.
 - [ ] **[Stage 7 — Word per tipe programmer](stages/07-ekspor-word.md):** terima template, selesaikan Q-06, lalu verifikasi ekspor per orang/bulan untuk setiap tipe yang disepakati.
-- [ ] **[Stage 8 — Verifikasi lokal](stages/08-verifikasi-lokal.md):** uji alur lengkap, hak akses, kalender/batas bulan, kedua tema, serta backup/restore database dan attachment.
+- [ ] **[Stage 8 — Verifikasi lokal](stages/08-verifikasi-lokal.md):** sebagian selesai — backup/restore (PGlite dan PostgreSQL) dan setup dari nol terbukti, panduan di [operasional.md](operasional.md). Belum dicentang karena verifikasi akhir seluruh cakupan menunggu Stage 5–7.
 
 Stage 3 adalah titik uji pertama alur bisnis utama, bukan tanda seluruh aplikasi selesai. Template Word yang belum tersedia tidak menghalangi Stage 1–6.
 

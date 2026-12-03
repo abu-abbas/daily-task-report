@@ -20,8 +20,24 @@ Tangkapan layar: [simpan](bukti/a-simpan-tetap-di-halaman.png), [lampiran](bukti
 ## Temuan dan keterbatasan
 
 - Ditemukan saat uji: breadcrumb halaman Dashboard tertulis "Ruang kerja". Diperbaiki (`AppShell.vue`).
-- Tempel dan seret diuji lewat event yang dibangkitkan skrip, bukan tempel dari clipboard sistem atau seret dari file manager sungguhan.
+- Tempel dan seret kini diuji dengan clipboard dan drag event browser (lihat pembaruan di bawah).
 - Indikator task nyangkut belum terlihat di browser (butuh data berumur 5 hari kerja); logikanya hanya tercakup test server, bukan UI.
 - Hanya Chromium. Safari dan Firefox belum dicoba.
-- Dashboard: admin tanpa peran atasan/supervisi mendapat 403 sebagai keputusan default; menunggu persetujuan pemilik produk.
+- Dashboard: admin kini boleh melihat semua tenaga ahli (keputusan pemilik, commit `8e4242a`); D6 di atas mencerminkan perilaku lama.
 - Kriteria Stage 6 belum dicentang di TODO karena kriteria rekap/ambang belum seluruhnya terbukti di UI.
+
+## Pembaruan: tempel dan seret sungguhan (2026-12-03)
+
+Keterbatasan "hanya event buatan" di atas ditindaklanjuti dengan [`bukti/uji-lampiran.cjs`](bukti/uji-lampiran.cjs) (hasil: [`bukti/uji-lampiran.json`](bukti/uji-lampiran.json), [tangkapan layar](bukti/uji-lampiran.png)). Chromium, data uji baru.
+
+| Pemeriksaan | Cara | Hasil |
+| --- | --- | --- |
+| Tempel gambar | PNG ditulis ke clipboard browser (`navigator.clipboard.write`), area difokus, tombol Ctrl+V sungguhan | lolos (0 → 1) |
+| Seret file | `Input.dispatchDragEvent` (CDP) dengan file dari disk: dragEnter, dragOver, drop pada area | lolos (1 → 2) |
+| Pilih file | Klik tombol lampiran, dialog pemilih file sungguhan | lolos (2 → 3) |
+| Tempel teks | Clipboard berisi teks, Ctrl+V | tidak menambah lampiran |
+| Batas | Tempel terus sampai penuh | berhenti di 5 per log |
+
+Masih tersisa: hanya Chromium (Firefox dan Safari belum ada di lingkungan ini), dan seret dari file manager OS sebenarnya hanya disimulasikan lewat CDP.
+
+Perbaikan temuan lain diuji dengan [`bukti/uji-perbaikan.cjs`](bukti/uji-perbaikan.cjs) ([hasil](bukti/uji-perbaikan.json), [tangkapan layar](bukti/uji-perbaikan-izin.png)): 7 dari 7 lolos. Realisasi tunggal bisa dibatalkan (Simpan aktif setelah centang dilepas, realisasi terhapus di server); hari izin berwarna kuning di heatmap, tooltip menyebut jenisnya, klik membuka detail izin.

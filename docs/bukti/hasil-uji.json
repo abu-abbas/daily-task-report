@@ -70,8 +70,8 @@
     "info": "200"
   },
   {
-    "nama": "D6 admin tanpa peran atasan/supervisi: 403 (keputusan default agen)",
+    "nama": "D6 admin boleh melihat Dashboard (keputusan pemilik 2026-12-03): 200",
     "ok": true,
-    "info": "403"
+    "info": "200"
   }
 ]
