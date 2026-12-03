@@ -28,10 +28,10 @@ const projects = computed(() => myProjectsQuery.data.value?.projects ?? []);
 const route = useRoute();
 const me = useMe();
 const { isMobile, setOpenMobile } = useSidebar();
-// Dashboard tim hanya untuk atasan/supervisi (server tetap menolak peran lain dengan 403).
+// Dashboard tim untuk admin/atasan/supervisi (server tetap menolak peran lain dengan 403).
 const bisaLihatDashboard = computed(() => {
   const roles = me.data.value?.user.roles ?? [];
-  return roles.includes("atasan") || roles.includes("supervisi");
+  return roles.includes("atasan") || roles.includes("supervisi") || roles.includes("admin");
 });
 </script>
 

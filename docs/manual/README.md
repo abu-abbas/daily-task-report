@@ -9,7 +9,7 @@ Panduan memakai aplikasi, dipisah menurut jenis user. Semua tangkapan layar mema
 | **Tenaga ahli** | Mengisi laporan harian, melihat riwayat, mengunduh laporan bulanan | [01 — Tenaga Ahli](01-tenaga-ahli.md) |
 | **Supervisi** | Memantau kegiatan tenaga ahli yang Anda awasi | [02 — Supervisi](02-supervisi.md) |
 | **Atasan** | Memantau kegiatan tim di bawah Anda (langsung maupun lewat supervisi) | [03 — Atasan](03-atasan.md) |
-| **Admin** | Mengelola user, project, dan kalender libur | [04 — Admin](04-admin.md) |
+| **Admin** | Mengelola user, project, dan kalender libur; melihat Dashboard tim semua tenaga ahli | [04 — Admin](04-admin.md) |
 
 Satu akun bisa memegang lebih dari satu peran (misalnya supervisi sekaligus tenaga ahli). Menu dan fitur dari semua peran itu akan muncul bersama. Fitur harian (Beranda, Input Harian, Riwayat, Laporan) tersedia untuk **semua** peran dan dijelaskan di panduan Tenaga Ahli.
 
@@ -36,7 +36,7 @@ Tata letak sama untuk semua peran. Yang berbeda hanya menu yang tampil.
 
 | Area | Fungsi |
 | --- | --- |
-| **Sidebar kiri** | Menu utama: Beranda, Input harian, Riwayat, Laporan. Supervisi dan atasan juga melihat **Dashboard tim**. Admin melihat grup **Administrasi**. Di bawahnya ada daftar **Project** Anda dan menu akun. |
+| **Sidebar kiri** | Menu utama: Beranda, Input harian, Riwayat, Laporan. Supervisi, atasan, dan admin juga melihat **Dashboard tim**. Admin melihat grup **Administrasi**. Di bawahnya ada daftar **Project** Anda dan menu akun. |
 | **Sidebar kanan** (layar lebar) | Tombol **ganti tema**, **kalender** bulan berjalan (klik tanggal untuk membuka Input Harian tanggal itu), dan **daftar libur**. |
 | **Breadcrumb** (atas) | Menunjukkan halaman yang sedang dibuka. |
 
@@ -67,7 +67,7 @@ Daftar lengkap fitur yang ada saat ini dan di panduan mana penjelasannya.
 | Menyimpan, konfirmasi, peringatan perubahan | Semua | [Menyimpan](01-tenaga-ahli.md#menyimpan) |
 | Riwayat (heatmap, daftar, detail, edit) | Semua | [Riwayat](01-tenaga-ahli.md#riwayat) |
 | Laporan bulanan (pratinjau, timesheet, saran, template, unduh Word) | Semua | [Laporan](01-tenaga-ahli.md#laporan-bulanan) |
-| Dashboard tim (filter, task nyangkut, kegiatan tim) | Supervisi, atasan | [Supervisi](02-supervisi.md), [Atasan](03-atasan.md) |
+| Dashboard tim (filter, task nyangkut, kegiatan tim) | Supervisi, atasan, admin (semua tenaga ahli) | [Supervisi](02-supervisi.md), [Atasan](03-atasan.md), [Admin](04-admin.md#dashboard-tim) |
 | Kelola user | Admin | [Admin](04-admin.md#kelola-user) |
 | Kelola project (tambah, ubah, anggota, konfirmasi dan gabung usulan) | Admin | [Admin](04-admin.md#kelola-project) |
 | Kelola libur (tambah, hapus) | Admin | [Admin](04-admin.md#kelola-libur) |

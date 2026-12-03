@@ -128,9 +128,17 @@ describe("GET /api/dashboard — akses", () => {
     expect(res.status).toBe(401);
   });
 
-  test("403 untuk tenaga ahli biasa dan untuk admin tanpa peran atasan/supervisi", async () => {
+  test("403 untuk tenaga ahli biasa", async () => {
     expect((await get("t1")).status).toBe(403);
-    expect((await get("admin")).status).toBe(403);
+  });
+
+  test("admin melihat semua tenaga ahli, bukan admin/atasan/supervisi", async () => {
+    const { status, body } = await get("admin");
+    expect(status).toBe(200);
+    const nama = body.orang.map((o) => o.nama);
+    expect(nama).toContain("Dash Tenaga 1");
+    expect(nama).toContain("Dash Tenaga 3");
+    for (const bukan of ["Dash Admin", "Dash Atasan A", "Dash Supervisi A"]) expect(nama).not.toContain(bukan);
   });
 
   test("atasan hanya melihat tenaga ahli lewat supervisinya, bukan tim atasan lain", async () => {

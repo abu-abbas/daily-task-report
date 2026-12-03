@@ -8,9 +8,9 @@ Klik menu akun di kiri bawah, lalu pilih **Administrasi**. Untuk kembali, pilih 
 
 ![Pengalih ruang kerja](img/45-admin-pengalih-ruang-kerja.png)
 
-> Admin yang tidak memegang peran atasan atau supervisi **tidak** bisa membuka Dashboard tim. Aplikasi menjawab "Dashboard hanya untuk atasan atau supervisi."
->
-> ![Dashboard ditolak untuk admin](img/59-admin-dashboard-ditolak.png)
+## Dashboard tim
+
+Admin juga punya menu **Dashboard tim**. Cakupannya **semua tenaga ahli** (dirinya sendiri tidak ikut). Filter, task nyangkut, dan kegiatan tim bekerja sama seperti di [Panduan Supervisi](02-supervisi.md#dashboard-tim).
 
 ## Kelola user
 

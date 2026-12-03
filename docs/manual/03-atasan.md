@@ -15,7 +15,7 @@ Login, tema, kalender, dan tata letak: lihat [README](README.md).
 
 ## Dashboard tim
 
-Buka **Dashboard tim** dari sidebar kiri. Menu ini hanya muncul untuk supervisi dan atasan.
+Buka **Dashboard tim** dari sidebar kiri. Menu ini muncul untuk supervisi, atasan, dan admin.
 
 ![Dashboard tim (atasan)](img/61-dashboard-default.png)
 
@@ -80,7 +80,7 @@ Filter tersusun ke bawah dan kartu mengikuti lebar layar.
 | Pesan | Artinya |
 | --- | --- |
 | Belum ada tenaga ahli di bawah Anda. | Belum ada tenaga ahli yang dipetakan ke Anda. Minta admin mengatur **Atasan** dan **Supervisi** di Kelola user. |
-| Dashboard hanya untuk atasan atau supervisi. | Akun Anda tidak memegang peran atasan atau supervisi. |
+| Dashboard hanya untuk admin, atasan, atau supervisi. | Akun Anda tidak memegang salah satu peran itu (mis. tenaga ahli biasa). |
 | Orang itu di luar cakupan tim Anda. | Filter mengarah ke orang yang bukan bawahan Anda. |
 | Rentang tanggal maksimal 62 hari. | Persempit rentang tanggal. |
 

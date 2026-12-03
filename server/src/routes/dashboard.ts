@@ -3,7 +3,7 @@ import { requireLogin } from "../authz";
 import { db } from "../db";
 import { errorResponse, json } from "../http";
 import { hitungHariKerja, muatLibur, tanggalJakarta, todayJakarta } from "../kalender";
-import { projects, taskLogs, tasks, users } from "../schema";
+import { projects, taskLogs, tasks, userRoles, users } from "../schema";
 import type { AuthContext } from "../types";
 
 const TANGGAL_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -17,11 +17,19 @@ function selisihHari(dari: string, sampai: string): number {
 }
 
 // Cakupan tim (ADR-0031/0034): supervisi melihat tenaga ahli yang supervisi_id-nya dirinya;
-// atasan melihat tenaga ahli lewat supervisi yang atasan_id-nya dirinya. Admin tanpa peran
-// atasan/supervisi tidak punya akses rekap (ADR-0033: admin bukan hak baca laporan orang lain).
+// atasan melihat tenaga ahli lewat supervisi yang atasan_id-nya dirinya. Admin melihat semua
+// tenaga ahli (keputusan pemilik 2026-12-03, menggantikan ADR-0033 untuk Dashboard).
 // Diri sendiri tidak ikut — catatan sendiri dibaca di Riwayat.
 async function orangDalamCakupan(ctx: AuthContext): Promise<{ id: number; nama: string }[]> {
   const peta = new Map<number, string>();
+  if (ctx.roles.includes("admin")) {
+    const rows = await db
+      .select({ id: users.id, nama: users.nama })
+      .from(users)
+      .innerJoin(userRoles, eq(userRoles.user_id, users.id))
+      .where(eq(userRoles.role, "tenaga_ahli"));
+    for (const r of rows) peta.set(r.id, r.nama);
+  }
   if (ctx.roles.includes("supervisi")) {
     const rows = await db
       .select({ id: users.id, nama: users.nama })
@@ -52,8 +60,8 @@ async function orangDalamCakupan(ctx: AuthContext): Promise<{ id: number; nama: 
 export async function handleGetDashboard(req: Request, hariIniOverride?: string): Promise<Response> {
   const ctx = await requireLogin(req);
   if (ctx instanceof Response) return ctx;
-  if (!ctx.roles.includes("atasan") && !ctx.roles.includes("supervisi")) {
-    return errorResponse(403, "Dashboard hanya untuk atasan atau supervisi.");
+  if (!ctx.roles.some((r) => r === "atasan" || r === "supervisi" || r === "admin")) {
+    return errorResponse(403, "Dashboard hanya untuk admin, atasan, atau supervisi.");
   }
 
   const hariIni = hariIniOverride ?? todayJakarta();
