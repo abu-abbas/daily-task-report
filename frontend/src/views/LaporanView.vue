@@ -104,7 +104,7 @@ function catatanUntukPratinjau(catatan: string): string {
   <div class="grid gap-4 pb-24">
     <div>
       <h1 class="text-lg font-semibold">Laporan</h1>
-      <p class="text-sm text-muted-foreground">Pratinjau data sebelum diunduh sebagai PDF bulanan.</p>
+      <p class="text-sm text-muted-foreground">Pratinjau data sebelum diunduh sebagai laporan Word bulanan.</p>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">

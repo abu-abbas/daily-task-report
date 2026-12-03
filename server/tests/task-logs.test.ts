@@ -258,6 +258,13 @@ describe("Efek uncheck (ADR-0044)", () => {
   });
 });
 
+describe("Simpan dengan items kosong (membatalkan satu-satunya realisasi)", () => {
+  test("items [] diterima (200), bukan ditolak validasi", async () => {
+    const res = await handleSaveDailyInput(req("POST", "/api/task-logs", tenagaToken, { items: [] }), HARI_B);
+    expect(res.status).toBe(200);
+  });
+});
+
 describe("Hari C — melompati akhir pekan, memakai rencana baru dari Hari B", () => {
   test("checklist berisi rencana baru (Task X) yang dibuat di Hari B", async () => {
     const res = await handleGetDailyInput(req("GET", "/api/task-logs/today", tenagaToken), HARI_C);

@@ -244,7 +244,8 @@ const logItemSchema = z
 
 const saveInputSchema = z.object({
   tanggal: z.string().regex(TANGGAL_RE).optional(),
-  items: z.array(logItemSchema).min(1, "Minimal satu item."),
+  // items boleh kosong: itu cara membatalkan (uncheck) realisasi checklist yang sudah tersimpan.
+  items: z.array(logItemSchema),
 });
 
 type LogItem = z.infer<typeof logItemSchema>;

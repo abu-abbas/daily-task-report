@@ -251,8 +251,16 @@ const itemsToSave = computed<SaveTaskLogItem[]>(() => {
 });
 
 const izinSebelumnya = computed(() => data.value?.izin != null);
+// Membatalkan satu-satunya realisasi (uncheck) menghasilkan items kosong — tetap boleh disimpan.
+const adaRealisasiDiuncheck = computed(() =>
+  (data.value?.checklist ?? []).some(
+    (item) => item.realisasiCatatan !== null && !checklistDrafts.value[item.taskId]?.checked,
+  ),
+);
 const canSave = computed(
-  () => (itemsToSave.value.length > 0 || izinAktif.value || izinSebelumnya.value) && !checklistInvalid.value,
+  () =>
+    (itemsToSave.value.length > 0 || izinAktif.value || izinSebelumnya.value || adaRealisasiDiuncheck.value) &&
+    !checklistInvalid.value,
 );
 
 const confirmOpen = ref(false);
@@ -286,7 +294,7 @@ async function confirmSave() {
     } else if (izinSebelumnya.value) {
       await cancelLeaveMutation.mutateAsync(tanggal);
     }
-    if (itemsToSave.value.length > 0) {
+    if (itemsToSave.value.length > 0 || adaRealisasiDiuncheck.value) {
       await saveMutation.mutateAsync({ tanggal, items: itemsToSave.value });
     }
     toast.success("Input harian tersimpan. Kendala dan lampiran kini bisa ditambahkan di bawah.");
