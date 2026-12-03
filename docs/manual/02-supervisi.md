@@ -82,6 +82,16 @@ Filter tersusun ke bawah dan kartu mengikuti lebar layar.
 | Orang itu di luar cakupan tim Anda. | Filter mengarah ke orang yang bukan bawahan Anda. |
 | Rentang tanggal maksimal 62 hari. | Persempit rentang tanggal. |
 
+## Riwayat bawahan
+
+Selain Dashboard tim, Anda bisa membaca **Riwayat** tenaga ahli di bawah Anda. Buka **Riwayat**, lalu pilih nama di pemilih pojok kanan atas (isinya **Riwayat saya** dan nama bawahan Anda). Heatmap, daftar realisasi, dan detail tanggal berganti ke orang itu.
+
+![Riwayat bawahan](img/67-riwayat-bawahan.png)
+
+- Tampilannya **hanya baca**: tidak ada tombol Edit laporan, tambah/selesaikan/hapus kendala, atau tambah/hapus lampiran. Lampiran bisa dibuka.
+- Filter project disembunyikan saat melihat orang lain.
+- Cakupannya sama dengan Dashboard tim, **kecuali admin**: admin tidak bisa membaca riwayat orang lain.
+
 ## Hal lain
 
 - Kalau Anda juga tenaga ahli (peran ganda), isi laporan harian Anda sendiri seperti biasa. Panduan lengkapnya di [Panduan Tenaga Ahli](01-tenaga-ahli.md).

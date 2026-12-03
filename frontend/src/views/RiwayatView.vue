@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -13,7 +13,7 @@ import MiniMarkdownText from "@/components/input-harian/MiniMarkdownText.vue";
 import { groupByProject } from "@/lib/groupByProject";
 import { formatTanggalPanjang } from "@/lib/locale";
 import { useMyProjectsQuery } from "@/composables/useProjects";
-import { useActivityHeatmapQuery, useRiwayatDetailQuery } from "@/composables/useRiwayat";
+import { useActivityHeatmapQuery, useRiwayatDetailQuery, useRiwayatOrangQuery } from "@/composables/useRiwayat";
 
 const IZIN_LABEL: Record<string, string> = { cuti: "Cuti", sakit: "Sakit", izin: "Izin" };
 
@@ -22,7 +22,20 @@ const projects = computed(() => projectsQuery.data.value?.projects ?? []);
 const projectFilter = ref<string>("all");
 const projectIdFilter = computed(() => (projectFilter.value === "all" ? undefined : Number(projectFilter.value)));
 
-const heatmapQuery = useActivityHeatmapQuery(projectIdFilter);
+// Supervisi/atasan bisa membaca riwayat bawahan (ADR-0034); "me" = milik sendiri.
+const orangQuery = useRiwayatOrangQuery();
+const orang = computed(() => orangQuery.data.value?.orang ?? []);
+const orangFilter = ref<string>("me");
+const userIdFilter = computed(() => (orangFilter.value === "me" ? undefined : Number(orangFilter.value)));
+const lihatOrangLain = computed(() => userIdFilter.value !== undefined);
+const namaOrangLain = computed(() => orang.value.find((o) => o.id === userIdFilter.value)?.nama);
+watch(orangFilter, () => {
+  projectFilter.value = "all";
+  tanggalFilterHeatmap.value = null;
+  tanggalTerpilih.value = null;
+});
+
+const heatmapQuery = useActivityHeatmapQuery(projectIdFilter, userIdFilter);
 
 // Klik kotak heatmap memfilter daftar Realisasi di bawahnya ke tanggal itu (bukan langsung buka
 // Dialog) — hindari dua jalur "lihat detail" yang tumpang tindih (heatmap dan daftar sama-sama
@@ -48,7 +61,7 @@ function bukaTanggal(tanggal: string) {
 function tutupDialog(open: boolean) {
   if (!open) tanggalTerpilih.value = null;
 }
-const detailQuery = useRiwayatDetailQuery(tanggalTerpilih);
+const detailQuery = useRiwayatDetailQuery(tanggalTerpilih, userIdFilter);
 const detail = computed(() => detailQuery.data.value);
 
 const detailRealisasi = computed(() =>
@@ -64,10 +77,21 @@ const detailRencana = computed(() =>
     <div class="flex items-center justify-between">
       <div class="flex-1">
         <h1 class="text-lg font-semibold">Riwayat</h1>
-        <p class="text-sm text-muted-foreground">Aktivitas realisasi 12 bulan terakhir.</p>
+        <p class="text-sm text-muted-foreground">
+          Aktivitas realisasi 12 bulan terakhir<template v-if="namaOrangLain"> — {{ namaOrangLain }} (hanya baca)</template>.
+        </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <Select v-model="projectFilter">
+        <Select v-if="orang.length > 0" v-model="orangFilter">
+          <SelectTrigger class="w-full sm:w-56" aria-label="Riwayat milik">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="me">Riwayat saya</SelectItem>
+            <SelectItem v-for="o in orang" :key="o.id" :value="String(o.id)">{{ o.nama }}</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select v-if="!lihatOrangLain" v-model="projectFilter">
           <SelectTrigger class="w-full sm:w-56">
             <SelectValue placeholder="Semua project" />
           </SelectTrigger>
@@ -92,6 +116,7 @@ const detailRencana = computed(() =>
 
     <ActivityLogList
       :project-id="projectIdFilter"
+      :user-id="userIdFilter"
       :tanggal-filter="tanggalFilterHeatmap"
       @select-tanggal="bukaTanggal"
       @clear-filter="tanggalFilterHeatmap = null"
@@ -134,8 +159,8 @@ const detailRencana = computed(() =>
                     :text="item.catatan"
                     class="text-xs text-muted-foreground"
                   />
-                  <KendalaList :task-log-id="item.taskLogId" :items="item.kendala" />
-                  <AttachmentList :task-log-id="item.taskLogId" :items="item.attachments" />
+                  <KendalaList :task-log-id="item.taskLogId" :items="item.kendala" :readonly="lihatOrangLain" />
+                  <AttachmentList :task-log-id="item.taskLogId" :items="item.attachments" :readonly="lihatOrangLain" />
                 </div>
               </div>
             </div>

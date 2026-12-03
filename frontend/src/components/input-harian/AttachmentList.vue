@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, useTemplateRef } from "vue";
+import { computed, ref, useTemplateRef } from "vue";
 import { toast } from "vue-sonner";
 import { Paperclip, X } from "@lucide/vue";
 import { Button } from "@/components/ui/button";
@@ -21,8 +21,10 @@ import { useDeleteAttachment, useUploadAttachment } from "@/composables/useTaskL
 const props = defineProps<{
   taskLogId: number | null;
   items: AttachmentItem[];
+  readonly?: boolean; // riwayat orang lain: hanya baca (ADR-0034)
 }>();
 
+const bisaUbah = computed(() => props.taskLogId !== null && !props.readonly);
 const MAX_FILES_PER_LOG = 5;
 const MAX_SIZE_BYTES = 5 * 1024 * 1024;
 
@@ -39,7 +41,7 @@ function bukaDialogFile() {
 // (signature file sungguhan + hitungan dari DB, ADR-0016), ini cuma UX.
 // Dipakai bersama oleh pilih-file, tempel (Ctrl+V), dan seret-lepas (drag & drop).
 async function uploadFiles(files: File[]) {
-  if (props.taskLogId === null || files.length === 0) return;
+  if (!bisaUbah.value || files.length === 0) return;
   const sisa = MAX_FILES_PER_LOG - props.items.length;
   if (sisa <= 0) {
     toast.error("Maksimal 5 lampiran per pekerjaan.");
@@ -58,7 +60,7 @@ async function uploadFiles(files: File[]) {
       continue;
     }
     try {
-      await uploadMutation.mutateAsync({ taskLogId: props.taskLogId, file });
+      await uploadMutation.mutateAsync({ taskLogId: props.taskLogId!, file });
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : "Gagal unggah lampiran, coba lagi.");
     }
@@ -99,10 +101,10 @@ async function remove(id: number) {
 <template>
   <div
     class="grid gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-    :class="dragOver && taskLogId !== null ? 'ring-2 ring-primary bg-primary/5' : ''"
-    :tabindex="taskLogId !== null ? 0 : undefined"
+    :class="dragOver && bisaUbah ? 'ring-2 ring-primary bg-primary/5' : ''"
+    :tabindex="bisaUbah ? 0 : undefined"
     @paste="onPaste"
-    @dragover.prevent="dragOver = taskLogId !== null"
+    @dragover.prevent="dragOver = bisaUbah"
     @dragleave="dragOver = false"
     @drop.prevent="onDrop"
   >
@@ -116,7 +118,7 @@ async function remove(id: number) {
           <AttachmentTitle>{{ a.namaAsli }}</AttachmentTitle>
           <AttachmentDescription>{{ labelTipeFile(a.fileType) }} · {{ formatUkuranFile(a.ukuranBytes) }}</AttachmentDescription>
         </AttachmentContent>
-        <AttachmentActions>
+        <AttachmentActions v-if="!readonly">
           <AttachmentAction
             aria-label="Hapus lampiran"
             :disabled="deleteMutation.isPending.value"
@@ -137,7 +139,7 @@ async function remove(id: number) {
       @change="onFileSelected"
     />
     <Button
-      v-if="taskLogId !== null && items.length < MAX_FILES_PER_LOG"
+      v-if="bisaUbah && items.length < MAX_FILES_PER_LOG"
       type="button"
       size="sm"
       variant="outline"
@@ -148,7 +150,7 @@ async function remove(id: number) {
       <Paperclip class="mr-1 size-4" />
       {{ uploadMutation.isPending.value ? "Mengunggah..." : "Lampiran" }}
     </Button>
-    <p v-if="taskLogId !== null && items.length < MAX_FILES_PER_LOG" class="text-xs text-muted-foreground">
+    <p v-if="bisaUbah && items.length < MAX_FILES_PER_LOG" class="text-xs text-muted-foreground">
       Atau seret gambar ke sini, atau klik area ini lalu tekan Ctrl+V untuk menempel screenshot.
     </p>
   </div>

@@ -1,10 +1,10 @@
 import { and, asc, desc, eq, gte, inArray, lte, max } from "drizzle-orm";
+import { orangDalamCakupan } from "../cakupan";
 import { requireLogin } from "../authz";
 import { db } from "../db";
 import { errorResponse, json } from "../http";
 import { hitungHariKerja, muatLibur, tanggalJakarta, todayJakarta } from "../kalender";
-import { projects, taskLogs, tasks, userRoles, users } from "../schema";
-import type { AuthContext } from "../types";
+import { projects, taskLogs, tasks, users } from "../schema";
 
 const TANGGAL_RE = /^\d{4}-\d{2}-\d{2}$/;
 // ADR-0017: task open tanpa realisasi selama 5 hari kerja dianggap nyangkut.
@@ -14,46 +14,6 @@ const MAKS_BARIS_KEGIATAN = 500;
 
 function selisihHari(dari: string, sampai: string): number {
   return (Date.parse(`${sampai}T00:00:00Z`) - Date.parse(`${dari}T00:00:00Z`)) / 86_400_000;
-}
-
-// Cakupan tim (ADR-0031/0034): supervisi melihat tenaga ahli yang supervisi_id-nya dirinya;
-// atasan melihat tenaga ahli lewat supervisi yang atasan_id-nya dirinya. Admin melihat semua
-// tenaga ahli (keputusan pemilik 2026-12-03, menggantikan ADR-0033 untuk Dashboard).
-// Diri sendiri tidak ikut — catatan sendiri dibaca di Riwayat.
-async function orangDalamCakupan(ctx: AuthContext): Promise<{ id: number; nama: string }[]> {
-  const peta = new Map<number, string>();
-  if (ctx.roles.includes("admin")) {
-    const rows = await db
-      .select({ id: users.id, nama: users.nama })
-      .from(users)
-      .innerJoin(userRoles, eq(userRoles.user_id, users.id))
-      .where(eq(userRoles.role, "tenaga_ahli"));
-    for (const r of rows) peta.set(r.id, r.nama);
-  }
-  if (ctx.roles.includes("supervisi")) {
-    const rows = await db
-      .select({ id: users.id, nama: users.nama })
-      .from(users)
-      .where(eq(users.supervisi_id, ctx.user.id));
-    for (const r of rows) peta.set(r.id, r.nama);
-  }
-  if (ctx.roles.includes("atasan")) {
-    const bawahan = await db.select({ id: users.id }).from(users).where(eq(users.atasan_id, ctx.user.id));
-    if (bawahan.length > 0) {
-      const rows = await db
-        .select({ id: users.id, nama: users.nama })
-        .from(users)
-        .where(
-          inArray(
-            users.supervisi_id,
-            bawahan.map((b) => b.id),
-          ),
-        );
-      for (const r of rows) peta.set(r.id, r.nama);
-    }
-  }
-  peta.delete(ctx.user.id);
-  return [...peta.entries()].map(([id, nama]) => ({ id, nama })).sort((a, b) => a.nama.localeCompare(b.nama));
 }
 
 // hariIniOverride: hanya dipakai test, sama pola handler lain.
@@ -84,7 +44,7 @@ export async function handleGetDashboard(req: Request, hariIniOverride?: string)
     return errorResponse(400, "Filter tidak valid.");
   }
 
-  const orang = await orangDalamCakupan(ctx);
+  const orang = await orangDalamCakupan(ctx, { termasukAdmin: true });
   const orangIds = orang.map((o) => o.id);
   if (userId !== undefined && !orangIds.includes(userId)) {
     return errorResponse(403, "Orang itu di luar cakupan tim Anda.");

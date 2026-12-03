@@ -337,8 +337,12 @@ export interface ActivityHeatmapIzin {
   jenis: "cuti" | "sakit" | "izin";
 }
 
-export const fetchActivityHeatmap = (projectId?: number) => {
-  const query = projectId ? `?projectId=${projectId}` : "";
+// userId (opsional): baca riwayat bawahan (supervisi/atasan, ADR-0034); kosong = milik sendiri.
+export const fetchActivityHeatmap = (projectId?: number, userId?: number) => {
+  const q = new URLSearchParams();
+  if (projectId) q.set("projectId", String(projectId));
+  if (userId) q.set("userId", String(userId));
+  const query = q.size ? `?${q}` : "";
   return api<{ dari: string; sampai: string; hari: ActivityHeatmapHari[]; izin: ActivityHeatmapIzin[] }>(`/activity-heatmap${query}`);
 };
 
@@ -354,8 +358,9 @@ export interface ActivityLogItem {
 
 // `tanggal` (dari klik heatmap) memfilter feed ke satu tanggal itu saja, tidak dipaginasi —
 // `cursor` diabaikan server kalau `tanggal` dikirim.
-export const fetchActivityLog = (params: { projectId?: number; cursor?: string | null; tanggal?: string | null }) => {
+export const fetchActivityLog = (params: { projectId?: number; userId?: number; cursor?: string | null; tanggal?: string | null }) => {
   const query = new URLSearchParams();
+  if (params.userId) query.set("userId", String(params.userId));
   if (params.projectId) query.set("projectId", String(params.projectId));
   if (params.tanggal) query.set("tanggal", params.tanggal);
   else if (params.cursor) query.set("cursor", params.cursor);
@@ -389,7 +394,11 @@ export interface RiwayatDetail {
   items: RiwayatLogItem[];
 }
 
-export const fetchRiwayatDetail = (tanggal: string) => api<RiwayatDetail>(`/history/${tanggal}`);
+export const fetchRiwayatDetail = (tanggal: string, userId?: number) =>
+  api<RiwayatDetail>(`/history/${tanggal}${userId ? `?userId=${userId}` : ""}`);
+
+// Orang yang riwayatnya boleh dibaca selain diri sendiri (supervisi/atasan).
+export const fetchRiwayatOrang = () => api<{ orang: { id: number; nama: string }[] }>("/riwayat-orang");
 
 // Cicilan awal Stage 7 (ADR-0019) — laporan PDF generik per bulan, dipakai langsung sebagai
 // href (bukan fetch+blob) — cookie sesi ikut otomatis, sama pola attachmentFileUrl.

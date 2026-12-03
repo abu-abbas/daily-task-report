@@ -12,6 +12,8 @@ Klik menu akun di kiri bawah, lalu pilih **Administrasi**. Untuk kembali, pilih 
 
 Admin juga punya menu **Dashboard tim**. Cakupannya **semua tenaga ahli** (dirinya sendiri tidak ikut). Filter, task nyangkut, dan kegiatan tim bekerja sama seperti di [Panduan Supervisi](02-supervisi.md#dashboard-tim).
 
+> Admin **tidak** otomatis bisa membaca Riwayat orang lain (ADR-0034); itu hanya untuk atasan dan supervisi.
+
 ## Kelola user
 
 Menu **Administrasi → Kelola user** menampilkan semua akun beserta peran, atasan, dan supervisinya.

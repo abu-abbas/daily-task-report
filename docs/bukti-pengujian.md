@@ -41,3 +41,5 @@ Keterbatasan "hanya event buatan" di atas ditindaklanjuti dengan [`bukti/uji-lam
 Masih tersisa: hanya Chromium (Firefox dan Safari belum ada di lingkungan ini), dan seret dari file manager OS sebenarnya hanya disimulasikan lewat CDP.
 
 Perbaikan temuan lain diuji dengan [`bukti/uji-perbaikan.cjs`](bukti/uji-perbaikan.cjs) ([hasil](bukti/uji-perbaikan.json), [tangkapan layar](bukti/uji-perbaikan-izin.png)): 7 dari 7 lolos. Realisasi tunggal bisa dibatalkan (Simpan aktif setelah centang dilepas, realisasi terhapus di server); hari izin berwarna kuning di heatmap, tooltip menyebut jenisnya, klik membuka detail izin.
+
+Stage 5, akses hierarki: [`bukti/uji-riwayat-bawahan.cjs`](bukti/uji-riwayat-bawahan.cjs) ([hasil](bukti/uji-riwayat-bawahan.json)) 19 dari 19 lolos untuk supervisi dan atasan (pemilih, heatmap, detail berkendala tanpa tombol ubah), tenaga ahli (tanpa pemilih, 403) dan admin (403). Lampiran bawahan: lihat `server/tests/riwayat-hierarki.test.ts`.

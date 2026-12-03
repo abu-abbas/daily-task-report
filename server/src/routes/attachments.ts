@@ -3,6 +3,7 @@ import { and, count, eq, inArray } from "drizzle-orm";
 import { db, type Tx, first } from "../db";
 import { attachments, taskLogs } from "../schema";
 import { errorResponse, json } from "../http";
+import { orangDalamCakupan } from "../cakupan";
 import {
   absoluteAttachmentPath,
   deleteAttachmentFile,
@@ -149,7 +150,11 @@ export async function handleGetAttachmentFile(req: Request, id: number): Promise
 
   const ownerId = await getAttachmentOwner(id);
   if (ownerId === null) return errorResponse(404, "Lampiran tidak ditemukan.");
-  if (ownerId !== ctx.user.id) return errorResponse(403, "Bukan pembuat log ini.");
+  if (ownerId !== ctx.user.id) {
+    // Baca saja: supervisi/atasan boleh melihat lampiran bawahannya (ADR-0034).
+    const cakupan = await orangDalamCakupan(ctx, { termasukAdmin: false });
+    if (!cakupan.some((o) => o.id === ownerId)) return errorResponse(403, "Bukan pembuat log ini.");
+  }
 
   const row = (await getAttachment(id))!;
   const bunFile = Bun.file(absoluteAttachmentPath(row.file_path));

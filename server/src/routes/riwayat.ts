@@ -3,6 +3,8 @@ import { and, asc, count, desc, eq, gte, lt, lte, or } from "drizzle-orm";
 import { db, first } from "../db";
 import { leaves, projects, taskLogs, tasks } from "../schema";
 import { errorResponse, json } from "../http";
+import { orangDalamCakupan } from "../cakupan";
+import type { AuthContext } from "../types";
 import { dalamBulanBerjalan, todayJakarta } from "../kalender";
 import { attachmentsByTaskLogId, kendalaByTaskLogId } from "./task-logs";
 
@@ -27,6 +29,26 @@ interface RiwayatLogRow {
 // tetap ringan di rentang ini — cuma filter user_id+tanggal (index idx_task_logs_user_tanggal)
 // lalu GROUP BY, bukan full scan. Grid-nya biasanya lebih lebar dari lebar konten default
 // (max-w-3xl) — ActivityHeatmap.vue auto-scroll ke bulan terbaru, bukan dipendekkan rentangnya.
+// Riwayat milik sendiri, atau milik bawahan lewat ?userId= (ADR-0034: supervisi/atasan membaca
+// histori tenaga ahli di bawahnya; admin tidak otomatis). Hasil: id pemilik, atau Response 403.
+async function pemilikRiwayat(ctx: AuthContext, url: URL): Promise<number | Response> {
+  const param = url.searchParams.get("userId");
+  if (!param || Number(param) === ctx.user.id) return ctx.user.id;
+  const id = Number(param);
+  const cakupan = await orangDalamCakupan(ctx, { termasukAdmin: false });
+  if (!Number.isInteger(id) || !cakupan.some((o) => o.id === id)) {
+    return errorResponse(403, "Orang itu di luar cakupan Anda.");
+  }
+  return id;
+}
+
+// Daftar orang yang riwayatnya boleh dibaca selain diri sendiri (untuk pemilih di halaman Riwayat).
+export async function handleListRiwayatOrang(req: Request): Promise<Response> {
+  const ctx = await requireLogin(req);
+  if (ctx instanceof Response) return ctx;
+  return json({ orang: await orangDalamCakupan(ctx, { termasukAdmin: false }) });
+}
+
 function rentangHeatmap(hariIni: string): { dari: string; sampai: string } {
   const [y, m] = hariIni.split("-").map(Number);
   const mulai = new Date(Date.UTC(y, m - 1 - 11, 1));
@@ -43,6 +65,8 @@ export async function handleGetActivityHeatmap(req: Request, hariIniOverride?: s
   if (ctx instanceof Response) return ctx;
 
   const url = new URL(req.url);
+  const pemilik = await pemilikRiwayat(ctx, url);
+  if (pemilik instanceof Response) return pemilik;
   const projectIdParam = url.searchParams.get("projectId");
   const projectId = projectIdParam ? Number(projectIdParam) : null;
 
@@ -54,7 +78,7 @@ export async function handleGetActivityHeatmap(req: Request, hariIniOverride?: s
     .innerJoin(tasks, eq(tasks.id, taskLogs.task_id))
     .where(
       and(
-        eq(taskLogs.user_id, ctx.user.id),
+        eq(taskLogs.user_id, pemilik),
         eq(taskLogs.jenis, "realisasi"),
         gte(taskLogs.tanggal, dari),
         lte(taskLogs.tanggal, sampai),
@@ -70,7 +94,7 @@ export async function handleGetActivityHeatmap(req: Request, hariIniOverride?: s
   const izin = await db
     .select({ tanggal: leaves.tanggal, jenis: leaves.jenis })
     .from(leaves)
-    .where(and(eq(leaves.user_id, ctx.user.id), gte(leaves.tanggal, dari), lte(leaves.tanggal, sampai)));
+    .where(and(eq(leaves.user_id, pemilik), gte(leaves.tanggal, dari), lte(leaves.tanggal, sampai)));
 
   return json({ dari, sampai, hari, izin });
 }
@@ -112,6 +136,8 @@ export async function handleListActivityLog(req: Request): Promise<Response> {
   if (ctx instanceof Response) return ctx;
 
   const url = new URL(req.url);
+  const pemilik = await pemilikRiwayat(ctx, url);
+  if (pemilik instanceof Response) return pemilik;
   const projectIdParam = url.searchParams.get("projectId");
   const projectId = projectIdParam ? Number(projectIdParam) : null;
   const tanggalFilter = url.searchParams.get("tanggal");
@@ -135,7 +161,7 @@ export async function handleListActivityLog(req: Request): Promise<Response> {
     .innerJoin(projects, eq(projects.id, tasks.project_id))
     .where(
       and(
-        eq(taskLogs.user_id, ctx.user.id),
+        eq(taskLogs.user_id, pemilik),
         eq(taskLogs.jenis, "realisasi"),
         projectId ? eq(tasks.project_id, projectId) : undefined,
         tanggalFilter ? eq(taskLogs.tanggal, tanggalFilter) : undefined,
@@ -169,6 +195,8 @@ export async function handleGetRiwayatDetail(
   if (ctx instanceof Response) return ctx;
 
   if (!TANGGAL_RE.test(tanggal)) return errorResponse(400, "Format tanggal tidak valid.");
+  const pemilik = await pemilikRiwayat(ctx, new URL(req.url));
+  if (pemilik instanceof Response) return pemilik;
 
   const rows: RiwayatLogRow[] = await db
     .select({
@@ -186,7 +214,7 @@ export async function handleGetRiwayatDetail(
     .from(taskLogs)
     .innerJoin(tasks, eq(tasks.id, taskLogs.task_id))
     .innerJoin(projects, eq(projects.id, tasks.project_id))
-    .where(and(eq(taskLogs.user_id, ctx.user.id), eq(taskLogs.tanggal, tanggal)))
+    .where(and(eq(taskLogs.user_id, pemilik), eq(taskLogs.tanggal, tanggal)))
     .orderBy(asc(projects.nama), asc(tasks.deskripsi));
 
   const realisasiTaskLogIds = rows.filter((r) => r.jenis === "realisasi").map((r) => r.taskLogId);
@@ -211,11 +239,11 @@ export async function handleGetRiwayatDetail(
   const izin = await db
     .select({ jenis: leaves.jenis, alasan: leaves.alasan })
     .from(leaves)
-    .where(and(eq(leaves.user_id, ctx.user.id), eq(leaves.tanggal, tanggal)))
+    .where(and(eq(leaves.user_id, pemilik), eq(leaves.tanggal, tanggal)))
     .then(first);
 
   const hariIni = hariIniOverride ?? todayJakarta();
-  const bolehEdit = dalamBulanBerjalan(tanggal, hariIni);
+  const bolehEdit = pemilik === ctx.user.id && dalamBulanBerjalan(tanggal, hariIni);
 
   return json({ tanggal, bolehEdit, izin: izin ?? null, items });
 }

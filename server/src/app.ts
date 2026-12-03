@@ -22,7 +22,7 @@ import { handleGetDailyInput, handleSaveDailyInput } from "./routes/task-logs";
 import { handleCancelLeave, handleSaveLeave } from "./routes/leaves";
 import { handleCreateKendala, handleDeleteKendala, handleResolveKendala } from "./routes/kendala";
 import { handleDeleteAttachment, handleGetAttachmentFile, handleUploadAttachment } from "./routes/attachments";
-import { handleGetActivityHeatmap, handleGetRiwayatDetail, handleListActivityLog } from "./routes/riwayat";
+import { handleGetActivityHeatmap, handleGetRiwayatDetail, handleListActivityLog, handleListRiwayatOrang } from "./routes/riwayat";
 import { handleMonthlyReportPdf, handleMonthlyReportPreview, handleMonthlyReportWord } from "./routes/reports";
 import {
   handleDeleteLaporanTemplate,
@@ -142,6 +142,7 @@ app.get("/api/attachments/:id/file", loginRequired, (c) =>
   handleGetAttachmentFile(c.req.raw, id(c.req.param("id"))),
 );
 app.get("/api/activity-heatmap", loginRequired, (c) => handleGetActivityHeatmap(c.req.raw));
+app.get("/api/riwayat-orang", loginRequired, (c) => handleListRiwayatOrang(c.req.raw));
 app.get("/api/activity-log", loginRequired, (c) => handleListActivityLog(c.req.raw));
 app.get("/api/history/:tanggal", loginRequired, (c) => handleGetRiwayatDetail(c.req.raw, c.req.param("tanggal")));
 app.get("/api/dashboard", loginRequired, (c) => handleGetDashboard(c.req.raw));
